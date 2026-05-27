@@ -1,0 +1,30 @@
+TASK SEQUENCE:
+--------------------------------------------------------------------------------
+
+1. Approach Manipulated Object [Frames 0-5]
+2. Grasp Manipulated Object [Frames 5-6]
+3. Move Manipulated Object [Frames 6-9] (with rotation: Frames 6-39)
+4. Hold Manipulated Object [Frames 10-12]
+5. Move Manipulated Object [Frames 13-16] (with rotation: Frames 13-39)
+6. Hold Manipulated Object [Frames 17-20]
+7. Move Manipulated Object [Frames 21-22] (with rotation: Frames 21-39)
+8. Hold Manipulated Object [Frames 23-28]
+9. Move Manipulated Object [Frames 29-31] (with rotation: Frames 29-39)
+10. Hold Manipulated Object [Frames 32-35]
+11. Move Manipulated Object [Frames 36-45] (with rotation: Frames 36-39)
+12. Place Manipulated Object onto Target Object (objects in contact) [Frames 36-36]
+
+FINAL STATE:
+--------------------------------------------------------------------------------
+
+Manipulated Object (local frame):
+  - Position change: move along -X 0.0790m, move along -Y 0.0446m, move along -Z 0.0176m
+  - Orientation: object mainly rotated (Y-axis (pitch) +1.24°, Z-axis (yaw) -50.74°)
+
+Target Object (local frame):
+  - Position change: move along -X 0.0235m, move along -Y 0.0306m, move along -Z 0.0092m
+  - Orientation: object mainly translated (Z-axis (yaw) +2.81°)
+
+Relative Pose (Manipulated Object relative to Target Object):
+  - Relative position: Translated 0.2455m (-X 0.2172m, +Y 0.1114m, +Z 0.0262m)
+  - Relative orientation: X-axis (roll) -2.71°, Y-axis (pitch) +6.43°, Z-axis (yaw) -57.08°

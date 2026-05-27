@@ -1,0 +1,1235 @@
+=== Combined Object Pose Correction Log ===
+
+============================================================
+Object Pose Correction Log for obj 1
+============================================================
+
+--- Detector: per-step jump classifier (parameter-free) ---
+  Trigger: d_min(R_rel·J⁻¹) < d_0(R_rel)
+  Step 2 = composite jump (A/B/C) ; Step 3 = single-axis jump (D/E)
+  Step 2/3 tie-break: pick Step 2 only if d_min(s2) < α · d_min(s3), α=0.50
+  Step 4: warm-up 8 frames then iou_floor/tau_area_base adapt from observed (iou, area) Q25
+  Switches: step1=True, step2=True, step3=True, step4=True
+
+--- Sequence-level elongation: sqrt(λ2/λ1)=0.888 (threshold=0.60) → not elongated
+--- Pre-processing: Generating masks for all frames ---
+--- Temporal thresholds (sequence-adaptive) ---
+  n_pairs=21
+  prev_next_q75=0.982, curr_prev_q25=0.958, curr_next_q25=0.958
+  → prev_next_thr=0.982, outlier_prev=0.600, outlier_next=0.600
+
+--- Step 1 Adaptive Parameters (zero-magic learning) ---
+  Flyback analysis (19 triplets)
+    → Q25=1.232, Q50=1.500, Q75=1.668
+  Consecutive analysis (18 pairs)
+    → Q25=0.334, Q50=0.660, Q75=0.959
+  CV distribution (22 windows)
+    → Min=0.374, Q25=0.497, Q50=0.619, Q75=0.891, Max=1.288
+  Final parameters:
+    flyback_ratio=1.500, consecutive_ratio=0.660
+    sigma_rel_floor=0.497, tol_min=0.497, tol_max=0.891
+
+==================================================
+Processing Frame 0 (index 0)
+==================================================
+
+--- Step 1: Position Outlier Detection (Two Rounds) ---
+  Round 1: 2D mask center detection
+  No 2D outlier detected (mask center stable or criteria not met).
+  Round 2: 3D Hampel position detection
+  No 3D outlier detected.
+
+--- First frame, no rotation correction needed ---
+==================================================
+Processing Frame 1 (index 1)
+==================================================
+
+--- Step 1: Position Outlier Detection (Two Rounds) ---
+  Round 1: 2D mask center detection
+  No 2D outlier detected (mask center stable or criteria not met).
+  Round 2: 3D Hampel position detection
+  No 3D outlier detected.
+
+--- Step 2: Composite-jump (A/B/C) Geodesic NN ---
+  d0=0.37°, d_min=119.71° (to A:X-90·Y-90), margin=-119.33°
+  Class A candidates (8):
+    A:X-90·Y-90             d= 119.71°  margin=-119.33°
+    A:X+90·Z+90             d= 119.75°  margin=-119.38°
+    A:X-90·Z-90             d= 119.84°  margin=-119.47°
+    A:X+90·Y-90             d= 119.89°  margin=-119.52°
+    A:X-90·Z+90             d= 120.11°  margin=-119.74°
+    A:X+90·Y+90             d= 120.16°  margin=-119.78°
+    A:X-90·Y+90             d= 120.25°  margin=-119.88°
+    A:X+90·Z-90             d= 120.29°  margin=-119.92°
+  Class B candidates (6):
+    B:X-90·Y180             d= 179.67°  margin=-179.29°
+    B:Z+90·X180             d= 179.72°  margin=-179.35°
+    B:Z-90·X180             d= 179.78°  margin=-179.41°
+    B:X+90·Y180             d= 179.84°  margin=-179.46°
+    B:Y+90·X180             d= 179.89°  margin=-179.52°
+    B:Y-90·X180             d= 179.94°  margin=-179.57°
+
+--- Step 3: Single-axis-jump (D/E) Geodesic NN ---
+  d0=0.37°, d_min=89.65° (to D:Y-90), margin=-89.28°
+  Class D candidates (6):
+    D:Y-90                  d=  89.65°  margin= -89.28°
+    D:Z+90                  d=  89.88°  margin= -89.51°
+    D:X-90                  d=  89.96°  margin= -89.59°
+    D:X+90                  d=  90.04°  margin= -89.67°
+    D:Z-90                  d=  90.12°  margin= -89.75°
+    D:Y+90                  d=  90.35°  margin= -89.98°
+  Class E candidates (3):
+    E:Y180                  d= 179.65°  margin=-179.28°
+    E:Z180                  d= 179.88°  margin=-179.51°
+    E:X180                  d= 179.96°  margin=-179.59°
+
+--- Candidate Ranking (top 4) ---
+  #1 step3/D D:Y-90                  d=  89.65°  sort_key=  44.82° ×α  margin= -89.28°
+  #2 step3/E E:Y180                  d= 179.65°  sort_key=  89.82° ×α  margin=-179.28°
+  #3 step2/A A:X-90·Y-90             d= 119.71°  sort_key= 119.71°  margin=-119.33°
+  #4 step2/B B:X-90·Y180             d= 179.67°  sort_key= 179.67°  margin=-179.29°
+  Best step absent: #1 margin -89.28° ≤ 0 (R_curr ≈ R_prev). No correction.
+  No correction applied for this frame.
+==================================================
+Processing Frame 2 (index 2)
+==================================================
+
+--- Step 1: Position Outlier Detection (Two Rounds) ---
+  Round 1: 2D mask center detection
+  No 2D outlier detected (mask center stable or criteria not met).
+  Round 2: 3D Hampel position detection
+  No 3D outlier detected.
+
+--- Step 2: Composite-jump (A/B/C) Geodesic NN ---
+  d0=0.83°, d_min=119.31° (to A:X+90·Z-90), margin=-118.47°
+  Class A candidates (8):
+    A:X+90·Z-90             d= 119.31°  margin=-118.47°
+    A:X+90·Y+90             d= 119.42°  margin=-118.59°
+    A:X-90·Y+90             d= 119.72°  margin=-118.89°
+    A:X-90·Z+90             d= 119.84°  margin=-119.01°
+    A:X+90·Y-90             d= 120.16°  margin=-119.33°
+    A:X+90·Z+90             d= 120.28°  margin=-119.45°
+    A:X-90·Z-90             d= 120.58°  margin=-119.75°
+    A:X-90·Y-90             d= 120.70°  margin=-119.86°
+  Class B candidates (6):
+    B:Z+90·X180             d= 179.22°  margin=-178.39°
+    B:X-90·Y180             d= 179.40°  margin=-178.57°
+    B:X+90·Y180             d= 179.55°  margin=-178.71°
+    B:Y+90·X180             d= 179.67°  margin=-178.84°
+    B:Z-90·X180             d= 179.73°  margin=-178.90°
+    B:Y-90·X180             d= 179.82°  margin=-178.99°
+
+--- Step 3: Single-axis-jump (D/E) Geodesic NN ---
+  d0=0.83°, d_min=89.26° (to D:Y+90), margin=-88.43°
+  Class D candidates (6):
+    D:Y+90                  d=  89.26°  margin= -88.43°
+    D:X+90                  d=  89.64°  margin= -88.81°
+    D:Z-90                  d=  89.90°  margin= -89.07°
+    D:Z+90                  d=  90.10°  margin= -89.27°
+    D:X-90                  d=  90.36°  margin= -89.53°
+    D:Y-90                  d=  90.74°  margin= -89.91°
+  Class E candidates (3):
+    E:Y180                  d= 179.26°  margin=-178.43°
+    E:X180                  d= 179.64°  margin=-178.81°
+    E:Z180                  d= 179.90°  margin=-179.07°
+
+--- Candidate Ranking (top 4) ---
+  #1 step3/D D:Y+90                  d=  89.26°  sort_key=  44.63° ×α  margin= -88.43°
+  #2 step3/E E:Y180                  d= 179.26°  sort_key=  89.63° ×α  margin=-178.43°
+  #3 step2/A A:X+90·Z-90             d= 119.31°  sort_key= 119.31°  margin=-118.47°
+  #4 step2/B B:Z+90·X180             d= 179.22°  sort_key= 179.22°  margin=-178.39°
+  Best step absent: #1 margin -88.43° ≤ 0 (R_curr ≈ R_prev). No correction.
+  No correction applied for this frame.
+==================================================
+Processing Frame 3 (index 3)
+==================================================
+
+--- Step 1: Position Outlier Detection (Two Rounds) ---
+  Round 1: 2D mask center detection
+  No 2D outlier detected (mask center stable or criteria not met).
+  Round 2: 3D Hampel position detection
+    [Hampel diag] mu=0.00181, sigma=0.00196 (raw=0.00196), cv=1.298, k=3.0, cutoff=0.00770, tol=0.891
+    [Hampel diag] BC=0.00102<=cut, CD=0.01374>cut, DE=0.02843>cut
+  No 3D outlier detected.
+
+--- Step 2: Composite-jump (A/B/C) Geodesic NN ---
+  d0=0.33°, d_min=119.71° (to A:X+90·Y+90), margin=-119.37°
+  Class A candidates (8):
+    A:X+90·Y+90             d= 119.71°  margin=-119.37°
+    A:X+90·Z+90             d= 119.79°  margin=-119.46°
+    A:X+90·Z-90             d= 119.89°  margin=-119.55°
+    A:X+90·Y-90             d= 119.97°  margin=-119.63°
+    A:X-90·Z+90             d= 120.03°  margin=-119.70°
+    A:X-90·Y-90             d= 120.12°  margin=-119.78°
+    A:X-90·Y+90             d= 120.21°  margin=-119.88°
+    A:X-90·Z-90             d= 120.29°  margin=-119.96°
+  Class B candidates (6):
+    B:Y-90·X180             d= 179.69°  margin=-179.36°
+    B:Z+90·X180             d= 179.75°  margin=-179.42°
+    B:X+90·Y180             d= 179.84°  margin=-179.51°
+    B:Z-90·X180             d= 179.85°  margin=-179.52°
+    B:Y+90·X180             d= 179.91°  margin=-179.57°
+    B:X-90·Y180             d= 179.94°  margin=-179.61°
+
+--- Step 3: Single-axis-jump (D/E) Geodesic NN ---
+  d0=0.33°, d_min=89.72° (to D:X+90), margin=-89.38°
+  Class D candidates (6):
+    D:X+90                  d=  89.72°  margin= -89.38°
+    D:Z+90                  d=  89.85°  margin= -89.51°
+    D:Y+90                  d=  89.93°  margin= -89.60°
+    D:Y-90                  d=  90.07°  margin= -89.74°
+    D:Z-90                  d=  90.16°  margin= -89.82°
+    D:X-90                  d=  90.28°  margin= -89.95°
+  Class E candidates (3):
+    E:X180                  d= 179.72°  margin=-179.38°
+    E:Z180                  d= 179.84°  margin=-179.51°
+    E:Y180                  d= 179.93°  margin=-179.59°
+
+--- Candidate Ranking (top 4) ---
+  #1 step3/D D:X+90                  d=  89.72°  sort_key=  44.86° ×α  margin= -89.38°
+  #2 step3/E E:X180                  d= 179.72°  sort_key=  89.86° ×α  margin=-179.38°
+  #3 step2/A A:X+90·Y+90             d= 119.71°  sort_key= 119.71°  margin=-119.37°
+  #4 step2/B B:Y-90·X180             d= 179.69°  sort_key= 179.69°  margin=-179.36°
+  Best step absent: #1 margin -89.38° ≤ 0 (R_curr ≈ R_prev). No correction.
+  No correction applied for this frame.
+==================================================
+Processing Frame 4 (index 4)
+==================================================
+
+--- Step 1: Position Outlier Detection (Two Rounds) ---
+  Round 1: 2D mask center detection
+  No 2D outlier detected (mask center stable or criteria not met).
+  Round 2: 3D Hampel position detection
+    [Hampel diag] mu=0.00141, sigma=0.00098 (raw=0.00098), cv=1.484, k=3.0, cutoff=0.00436, tol=0.891
+    [Hampel diag] BC=0.01374>cut, CD=0.02843>cut, DE=0.03947>cut
+    [Hampel diag] single-spike branch: sym_ok=True (|BC-CD|=0.01469 vs tol*big=0.02532), flyback_ok=True (BD=0.04199 vs flyback_ratio*big=0.04264)
+  ✓ Round 2: Position outlier detected (3D Hampel).
+    Original position: [-0.08903589099645615, -0.05275581404566765, 0.8358582258224487]
+    Corrected position: [-0.08146245405077934, -0.05277608335018158, 0.8362172245979309]
+
+--- Step 2: Composite-jump (A/B/C) Geodesic NN ---
+  d0=6.67°, d_min=115.98° (to A:X-90·Z+90), margin=-109.31°
+  Class A candidates (8):
+    A:X-90·Z+90             d= 115.98°  margin=-109.31°
+    A:X+90·Y+90             d= 116.11°  margin=-109.44°
+    A:X-90·Y-90             d= 116.35°  margin=-109.67°
+    A:X+90·Z+90             d= 116.48°  margin=-109.81°
+    A:X-90·Y+90             d= 123.68°  margin=-117.01°
+    A:X+90·Z-90             d= 123.81°  margin=-117.14°
+    A:X-90·Z-90             d= 124.03°  margin=-117.36°
+    A:X+90·Y-90             d= 124.16°  margin=-117.49°
+  Class B candidates (6):
+    B:X+90·Y180             d= 175.07°  margin=-168.40°
+    B:Y+90·X180             d= 175.21°  margin=-168.53°
+    B:Y-90·X180             d= 175.37°  margin=-168.70°
+    B:X-90·Y180             d= 175.51°  margin=-168.83°
+    B:Z-90·X180             d= 179.70°  margin=-173.03°
+    B:Z+90·X180             d= 179.86°  margin=-173.19°
+
+--- Step 3: Single-axis-jump (D/E) Geodesic NN ---
+  d0=6.67°, d_min=83.34° (to D:Z+90), margin=-76.66°
+  Class D candidates (6):
+    D:Z+90                  d=  83.34°  margin= -76.66°
+    D:Y+90                  d=  89.88°  margin= -83.21°
+    D:X-90                  d=  90.08°  margin= -83.41°
+    D:X+90                  d=  90.31°  margin= -83.63°
+    D:Y-90                  d=  90.50°  margin= -83.83°
+    D:Z-90                  d=  96.67°  margin= -89.99°
+  Class E candidates (3):
+    E:Z180                  d= 173.33°  margin=-166.66°
+    E:Y180                  d= 179.69°  margin=-173.02°
+    E:X180                  d= 179.88°  margin=-173.21°
+
+--- Candidate Ranking (top 4) ---
+  #1 step3/D D:Z+90                  d=  83.34°  sort_key=  41.67° ×α  margin= -76.66°
+  #2 step3/E E:Z180                  d= 173.33°  sort_key=  86.67° ×α  margin=-166.66°
+  #3 step2/A A:X-90·Z+90             d= 115.98°  sort_key= 115.98°  margin=-109.31°
+  #4 step2/B B:X+90·Y180             d= 175.07°  sort_key= 175.07°  margin=-168.40°
+  Best step absent: #1 margin -76.66° ≤ 0 (R_curr ≈ R_prev). No correction.
+  No correction applied for this frame.
+==================================================
+Processing Frame 5 (index 5)
+==================================================
+
+--- Step 1: Position Outlier Detection (Two Rounds) ---
+  Round 1: 2D mask center detection
+  No 2D outlier detected (mask center stable or criteria not met).
+  Round 2: 3D Hampel position detection
+    [Hampel diag] mu=0.00993, sigma=0.01263 (raw=0.01263), cv=0.871, k=3.0, cutoff=0.04781, tol=0.871
+    [Hampel diag] BC=0.02100<=cut, CD=0.03947<=cut, DE=0.02734<=cut
+  No 3D outlier detected.
+
+--- Step 2: Composite-jump (A/B/C) Geodesic NN ---
+  d0=13.88°, d_min=111.17° (to A:X+90·Z+90), margin=-97.29°
+  Class A candidates (8):
+    A:X+90·Z+90             d= 111.17°  margin= -97.29°
+    A:X-90·Y-90             d= 112.37°  margin= -98.48°
+    A:X+90·Y+90             d= 112.39°  margin= -98.51°
+    A:X-90·Z+90             d= 113.58°  margin= -99.70°
+    A:X+90·Y-90             d= 127.16°  margin=-113.27°
+    A:X-90·Z-90             d= 128.26°  margin=-114.38°
+    A:X+90·Z-90             d= 128.29°  margin=-114.40°
+    A:X-90·Y+90             d= 129.39°  margin=-115.50°
+  Class B candidates (6):
+    B:X-90·Y180             d= 169.53°  margin=-155.64°
+    B:Y-90·X180             d= 169.54°  margin=-155.66°
+    B:Y+90·X180             d= 170.95°  margin=-157.07°
+    B:X+90·Y180             d= 170.97°  margin=-157.08°
+    B:Z-90·X180             d= 178.58°  margin=-164.70°
+    B:Z+90·X180             d= 180.00°  margin=-166.12°
+
+--- Step 3: Single-axis-jump (D/E) Geodesic NN ---
+  d0=13.88°, d_min=76.20° (to D:Z+90), margin=-62.32°
+  Class D candidates (6):
+    D:Z+90                  d=  76.20°  margin= -62.32°
+    D:Y-90                  d=  89.83°  margin= -75.94°
+    D:X+90                  d=  89.85°  margin= -75.97°
+    D:X-90                  d=  91.82°  margin= -77.93°
+    D:Y+90                  d=  91.84°  margin= -77.96°
+    D:Z-90                  d= 103.82°  margin= -89.93°
+  Class E candidates (3):
+    E:Z180                  d= 166.19°  margin=-152.31°
+    E:Y180                  d= 178.99°  margin=-165.10°
+    E:X180                  d= 179.01°  margin=-165.13°
+
+--- Candidate Ranking (top 4) ---
+  #1 step3/D D:Z+90                  d=  76.20°  sort_key=  38.10° ×α  margin= -62.32°
+  #2 step3/E E:Z180                  d= 166.19°  sort_key=  83.10° ×α  margin=-152.31°
+  #3 step2/A A:X+90·Z+90             d= 111.17°  sort_key= 111.17°  margin= -97.29°
+  #4 step2/B B:X-90·Y180             d= 169.53°  sort_key= 169.53°  margin=-155.64°
+  Best step absent: #1 margin -62.32° ≤ 0 (R_curr ≈ R_prev). No correction.
+  No correction applied for this frame.
+==================================================
+Processing Frame 6 (index 6)
+==================================================
+
+--- Step 1: Position Outlier Detection (Two Rounds) ---
+  Round 1: 2D mask center detection
+    Gate-1 triggered: area_deviation=False, axis_outlier=True
+    Adaptive threshold calculation: adaptive (avg_diagonal=219.8px × 0.3 = 65.9px)
+    Threshold used: 65.9px
+    Gate-2 (center dist vs threshold 65.9px): prev-next=47.9px, curr-prev=29.6px, curr-next=18.3px
+  No 2D outlier detected (mask center stable or criteria not met).
+  Round 2: 3D Hampel position detection
+    [Hampel diag] mu=0.02082, sigma=0.01035 (raw=0.00026), cv=0.541, k=3.0, cutoff=0.05187, tol=0.541
+    [Hampel diag] BC=0.03947<=cut, CD=0.02734<=cut, DE=0.01805<=cut
+  No 3D outlier detected.
+
+--- Step 2: Composite-jump (A/B/C) Geodesic NN ---
+  d0=16.55°, d_min=108.62° (to A:X-90·Y-90), margin=-92.07°
+  Class A candidates (8):
+    A:X-90·Y-90             d= 108.62°  margin= -92.07°
+    A:X+90·Z+90             d= 109.21°  margin= -92.67°
+    A:X-90·Z-90             d= 113.21°  margin= -96.67°
+    A:X+90·Y-90             d= 113.79°  margin= -97.25°
+    A:X-90·Z+90             d= 127.35°  margin=-110.81°
+    A:X+90·Y+90             d= 127.89°  margin=-111.35°
+    A:X-90·Y+90             d= 131.54°  margin=-114.99°
+    A:X+90·Z-90             d= 132.07°  margin=-115.53°
+  Class B candidates (6):
+    B:X-90·Y180             d= 165.95°  margin=-149.40°
+    B:Z+90·X180             d= 168.29°  margin=-151.75°
+    B:Z-90·X180             d= 168.99°  margin=-152.44°
+    B:X+90·Y180             d= 171.33°  margin=-154.78°
+    B:Y+90·X180             d= 176.98°  margin=-160.43°
+    B:Y-90·X180             d= 177.67°  margin=-161.12°
+
+--- Step 3: Single-axis-jump (D/E) Geodesic NN ---
+  d0=16.55°, d_min=73.98° (to D:Y-90), margin=-57.44°
+  Class D candidates (6):
+    D:Y-90                  d=  73.98°  margin= -57.44°
+    D:Z+90                  d=  87.38°  margin= -70.83°
+    D:X-90                  d=  90.70°  margin= -74.16°
+    D:X+90                  d=  91.67°  margin= -75.12°
+    D:Z-90                  d=  94.88°  margin= -78.33°
+    D:Y+90                  d= 106.15°  margin= -89.60°
+  Class E candidates (3):
+    E:Y180                  d= 163.91°  margin=-147.36°
+    E:Z180                  d= 176.21°  margin=-159.67°
+    E:X180                  d= 179.51°  margin=-162.97°
+
+--- Candidate Ranking (top 4) ---
+  #1 step3/D D:Y-90                  d=  73.98°  sort_key=  36.99° ×α  margin= -57.44°
+  #2 step3/E E:Y180                  d= 163.91°  sort_key=  81.95° ×α  margin=-147.36°
+  #3 step2/A A:X-90·Y-90             d= 108.62°  sort_key= 108.62°  margin= -92.07°
+  #4 step2/B B:X-90·Y180             d= 165.95°  sort_key= 165.95°  margin=-149.40°
+  Best step absent: #1 margin -57.44° ≤ 0 (R_curr ≈ R_prev). No correction.
+  No correction applied for this frame.
+==================================================
+Processing Frame 7 (index 7)
+==================================================
+
+--- Step 1: Position Outlier Detection (Two Rounds) ---
+  Round 1: 2D mask center detection
+    Gate-1 triggered: area_deviation=False, axis_outlier=True
+    Adaptive threshold calculation: adaptive (avg_diagonal=235.0px × 0.3 = 70.5px)
+    Threshold used: 70.5px
+    Gate-2 (center dist vs threshold 70.5px): prev-next=31.3px, curr-prev=18.2px, curr-next=13.3px
+  No 2D outlier detected (mask center stable or criteria not met).
+  Round 2: 3D Hampel position detection
+    [Hampel diag] mu=0.03023, sigma=0.01502 (raw=0.01369), cv=0.474, k=3.0, cutoff=0.07530, tol=0.497
+    [Hampel diag] BC=0.02734<=cut, CD=0.01805<=cut, DE=0.02065<=cut
+  No 3D outlier detected.
+
+--- Step 2: Composite-jump (A/B/C) Geodesic NN ---
+  d0=16.53°, d_min=109.56° (to A:X-90·Y-90), margin=-93.03°
+  Class A candidates (8):
+    A:X-90·Y-90             d= 109.56°  margin= -93.03°
+    A:X+90·Z+90             d= 110.57°  margin= -94.04°
+    A:X-90·Z-90             d= 111.48°  margin= -94.95°
+    A:X+90·Y-90             d= 112.47°  margin= -95.94°
+    A:X-90·Z+90             d= 128.58°  margin=-112.05°
+    A:X+90·Y+90             d= 129.49°  margin=-112.96°
+    A:X-90·Y+90             d= 130.32°  margin=-113.79°
+    A:X+90·Z-90             d= 131.22°  margin=-114.70°
+  Class B candidates (6):
+    B:X-90·Y180             d= 167.28°  margin=-150.76°
+    B:Z+90·X180             d= 167.82°  margin=-151.29°
+    B:Z-90·X180             d= 168.99°  margin=-152.46°
+    B:X+90·Y180             d= 169.52°  margin=-152.99°
+    B:Y+90·X180             d= 178.31°  margin=-161.78°
+    B:Y-90·X180             d= 179.47°  margin=-162.94°
+
+--- Step 3: Single-axis-jump (D/E) Geodesic NN ---
+  d0=16.53°, d_min=73.59° (to D:Y-90), margin=-57.06°
+  Class D candidates (6):
+    D:Y-90                  d=  73.59°  margin= -57.06°
+    D:Z+90                  d=  89.62°  margin= -73.09°
+    D:X-90                  d=  90.37°  margin= -73.84°
+    D:X+90                  d=  92.00°  margin= -75.47°
+    D:Z-90                  d=  92.73°  margin= -76.20°
+    D:Y+90                  d= 106.44°  margin= -89.92°
+  Class E candidates (3):
+    E:Y180                  d= 163.57°  margin=-147.04°
+    E:Z180                  d= 178.43°  margin=-161.90°
+    E:X180                  d= 179.18°  margin=-162.65°
+
+--- Candidate Ranking (top 4) ---
+  #1 step3/D D:Y-90                  d=  73.59°  sort_key=  36.79° ×α  margin= -57.06°
+  #2 step3/E E:Y180                  d= 163.57°  sort_key=  81.78° ×α  margin=-147.04°
+  #3 step2/A A:X-90·Y-90             d= 109.56°  sort_key= 109.56°  margin= -93.03°
+  #4 step2/B B:X-90·Y180             d= 167.28°  sort_key= 167.28°  margin=-150.76°
+  Best step absent: #1 margin -57.06° ≤ 0 (R_curr ≈ R_prev). No correction.
+  No correction applied for this frame.
+==================================================
+Processing Frame 8 (index 8)
+==================================================
+
+--- Step 1: Position Outlier Detection (Two Rounds) ---
+  Round 1: 2D mask center detection
+    Gate-1 triggered: area_deviation=False, axis_outlier=True
+    Adaptive threshold calculation: adaptive (avg_diagonal=246.5px × 0.3 = 74.0px)
+    Threshold used: 74.0px
+    Gate-2 (center dist vs threshold 74.0px): prev-next=28.0px, curr-prev=13.2px, curr-next=15.5px
+  No 2D outlier detected (mask center stable or criteria not met).
+  Round 2: 3D Hampel position detection
+    [Hampel diag] mu=0.03341, sigma=0.01660 (raw=0.01036), cv=0.261, k=3.0, cutoff=0.08321, tol=0.497
+    [Hampel diag] BC=0.01805<=cut, CD=0.02065<=cut, DE=0.06255<=cut
+  No 3D outlier detected.
+
+--- Step 2: Composite-jump (A/B/C) Geodesic NN ---
+  d0=11.23°, d_min=112.80° (to A:X-90·Z-90), margin=-101.57°
+  Class A candidates (8):
+    A:X-90·Z-90             d= 112.80°  margin=-101.57°
+    A:X-90·Y-90             d= 113.18°  margin=-101.95°
+    A:X+90·Y-90             d= 114.40°  margin=-103.17°
+    A:X+90·Z+90             d= 114.78°  margin=-103.55°
+    A:X-90·Y+90             d= 125.71°  margin=-114.47°
+    A:X-90·Z+90             d= 126.07°  margin=-114.83°
+    A:X+90·Z-90             d= 127.21°  margin=-115.97°
+    A:X+90·Y+90             d= 127.56°  margin=-116.33°
+  Class B candidates (6):
+    B:Z+90·X180             d= 171.17°  margin=-159.94°
+    B:X+90·Y180             d= 171.90°  margin=-160.66°
+    B:X-90·Y180             d= 172.35°  margin=-161.12°
+    B:Z-90·X180             d= 173.07°  margin=-161.84°
+    B:Y-90·X180             d= 178.83°  margin=-167.59°
+    B:Y+90·X180             d= 179.28°  margin=-168.05°
+
+--- Step 3: Single-axis-jump (D/E) Geodesic NN ---
+  d0=11.23°, d_min=78.86° (to D:Y-90), margin=-67.63°
+  Class D candidates (6):
+    D:Y-90                  d=  78.86°  margin= -67.63°
+    D:X-90                  d=  89.21°  margin= -77.98°
+    D:Z-90                  d=  90.23°  margin= -79.00°
+    D:Z+90                  d=  90.87°  margin= -79.63°
+    D:X+90                  d=  91.87°  margin= -80.64°
+    D:Y+90                  d= 101.15°  margin= -89.92°
+  Class E candidates (3):
+    E:Y180                  d= 168.85°  margin=-157.62°
+    E:X180                  d= 178.66°  margin=-167.43°
+    E:Z180                  d= 179.68°  margin=-168.45°
+
+--- Candidate Ranking (top 4) ---
+  #1 step3/D D:Y-90                  d=  78.86°  sort_key=  39.43° ×α  margin= -67.63°
+  #2 step3/E E:Y180                  d= 168.85°  sort_key=  84.43° ×α  margin=-157.62°
+  #3 step2/A A:X-90·Z-90             d= 112.80°  sort_key= 112.80°  margin=-101.57°
+  #4 step2/B B:Z+90·X180             d= 171.17°  sort_key= 171.17°  margin=-159.94°
+  Best step absent: #1 margin -67.63° ≤ 0 (R_curr ≈ R_prev). No correction.
+  No correction applied for this frame.
+==================================================
+Processing Frame 9 (index 9)
+==================================================
+
+--- Step 1: Position Outlier Detection (Two Rounds) ---
+  Round 1: 2D mask center detection
+  No 2D outlier detected (mask center stable or criteria not met).
+  Round 2: 3D Hampel position detection
+    [Hampel diag] mu=0.02732, sigma=0.01357 (raw=0.00689), cv=0.271, k=3.0, cutoff=0.06804, tol=0.497
+    [Hampel diag] BC=0.02065<=cut, CD=0.06255<=cut, DE=0.04131<=cut
+  No 3D outlier detected.
+
+--- Step 2: Composite-jump (A/B/C) Geodesic NN ---
+  d0=8.93°, d_min=111.49° (to A:X-90·Y-90), margin=-102.56°
+  Class A candidates (8):
+    A:X-90·Y-90             d= 111.49°  margin=-102.56°
+    A:X-90·Z-90             d= 115.24°  margin=-106.31°
+    A:X-90·Z+90             d= 117.19°  margin=-108.26°
+    A:X+90·Z+90             d= 119.57°  margin=-110.64°
+    A:X-90·Y+90             d= 120.83°  margin=-111.90°
+    A:X+90·Y-90             d= 123.17°  margin=-114.24°
+    A:X+90·Y+90             d= 125.04°  margin=-116.12°
+    A:X+90·Z-90             d= 128.55°  margin=-119.62°
+  Class B candidates (6):
+    B:Z+90·X180             d= 171.77°  margin=-162.84°
+    B:Y+90·X180             d= 172.94°  margin=-164.02°
+    B:X-90·Y180             d= 174.39°  margin=-165.47°
+    B:Y-90·X180             d= 177.38°  margin=-168.46°
+    B:Z-90·X180             d= 178.55°  margin=-169.63°
+    B:X+90·Y180             d= 178.83°  margin=-169.90°
+
+--- Step 3: Single-axis-jump (D/E) Geodesic NN ---
+  d0=8.93°, d_min=83.31° (to D:X-90), margin=-74.39°
+  Class D candidates (6):
+    D:X-90                  d=  83.31°  margin= -74.39°
+    D:Y-90                  d=  85.47°  margin= -76.54°
+    D:Z+90                  d=  87.18°  margin= -78.25°
+    D:Z-90                  d=  93.43°  margin= -84.51°
+    D:Y+90                  d=  95.03°  margin= -86.10°
+    D:X+90                  d=  96.98°  margin= -88.05°
+  Class E candidates (3):
+    E:X180                  d= 173.16°  margin=-164.23°
+    E:Y180                  d= 175.21°  margin=-166.28°
+    E:Z180                  d= 176.86°  margin=-167.94°
+
+--- Candidate Ranking (top 4) ---
+  #1 step3/D D:X-90                  d=  83.31°  sort_key=  41.66° ×α  margin= -74.39°
+  #2 step3/E E:X180                  d= 173.16°  sort_key=  86.58° ×α  margin=-164.23°
+  #3 step2/A A:X-90·Y-90             d= 111.49°  sort_key= 111.49°  margin=-102.56°
+  #4 step2/B B:Z+90·X180             d= 171.77°  sort_key= 171.77°  margin=-162.84°
+  Best step absent: #1 margin -74.39° ≤ 0 (R_curr ≈ R_prev). No correction.
+  No correction applied for this frame.
+==================================================
+Processing Frame 10 (index 10)
+==================================================
+
+--- Step 1: Position Outlier Detection (Two Rounds) ---
+  Round 1: 2D mask center detection
+    Gate-1 triggered: area_deviation=False, axis_outlier=True
+    Adaptive threshold calculation: adaptive (avg_diagonal=235.8px × 0.3 = 70.7px)
+    Threshold used: 70.7px
+    Gate-2 (center dist vs threshold 70.7px): prev-next=66.0px, curr-prev=47.9px, curr-next=18.3px
+  No 2D outlier detected (mask center stable or criteria not met).
+  Round 2: 3D Hampel position detection
+    [Hampel diag] mu=0.02400, sigma=0.01192 (raw=0.00689), cv=0.314, k=3.0, cutoff=0.05977, tol=0.497
+    [Hampel diag] BC=0.06255>cut, CD=0.04131<=cut, DE=0.02729<=cut
+  No 3D outlier detected.
+
+--- Step 2: Composite-jump (A/B/C) Geodesic NN ---
+  d0=30.49°, d_min=94.43° (to A:X-90·Z+90), margin=-63.94°
+  Class A candidates (8):
+    A:X-90·Z+90             d=  94.43°  margin= -63.94°
+    A:X-90·Y-90             d= 100.06°  margin= -69.58°
+    A:X-90·Y+90             d= 113.79°  margin= -83.30°
+    A:X-90·Z-90             d= 118.77°  margin= -88.28°
+    A:X+90·Y+90             d= 125.80°  margin= -95.31°
+    A:X+90·Z+90             d= 130.50°  margin=-100.02°
+    A:X+90·Z-90             d= 142.38°  margin=-111.89°
+    A:X+90·Y-90             d= 146.82°  margin=-116.33°
+  Class B candidates (6):
+    B:Y+90·X180             d= 150.77°  margin=-120.28°
+    B:Z-90·X180             d= 158.76°  margin=-128.27°
+    B:Z+90·X180             d= 164.82°  margin=-134.33°
+    B:X+90·Y180             d= 166.19°  margin=-135.70°
+    B:X-90·Y180             d= 172.20°  margin=-141.71°
+    B:Y-90·X180             d= 172.65°  margin=-142.16°
+
+--- Step 3: Single-axis-jump (D/E) Geodesic NN ---
+  d0=30.49°, d_min=65.63° (to D:X-90), margin=-35.14°
+  Class D candidates (6):
+    D:X-90                  d=  65.63°  margin= -35.14°
+    D:Z+90                  d=  78.15°  margin= -47.66°
+    D:Y+90                  d=  89.80°  margin= -59.31°
+    D:Y-90                  d=  97.99°  margin= -67.50°
+    D:Z-90                  d= 107.95°  margin= -77.46°
+    D:X+90                  d= 116.80°  margin= -86.31°
+  Class E candidates (3):
+    E:X180                  d= 154.14°  margin=-123.65°
+    E:Z180                  d= 164.70°  margin=-134.22°
+    E:Y180                  d= 175.77°  margin=-145.28°
+
+--- Candidate Ranking (top 4) ---
+  #1 step3/D D:X-90                  d=  65.63°  sort_key=  32.81° ×α  margin= -35.14°
+  #2 step3/E E:X180                  d= 154.14°  sort_key=  77.07° ×α  margin=-123.65°
+  #3 step2/A A:X-90·Z+90             d=  94.43°  sort_key=  94.43°  margin= -63.94°
+  #4 step2/B B:Y+90·X180             d= 150.77°  sort_key= 150.77°  margin=-120.28°
+  Best step absent: #1 margin -35.14° ≤ 0 (R_curr ≈ R_prev). No correction.
+  No correction applied for this frame.
+==================================================
+Processing Frame 11 (index 11)
+==================================================
+
+--- Step 1: Position Outlier Detection (Two Rounds) ---
+  Round 1: 2D mask center detection
+  No 2D outlier detected (mask center stable or criteria not met).
+  Round 2: 3D Hampel position detection
+    [Hampel diag] mu=0.03030, sigma=0.01623 (raw=0.01623), cv=0.506, k=3.0, cutoff=0.07899, tol=0.506
+    [Hampel diag] BC=0.04131<=cut, CD=0.02729<=cut, DE=0.03944<=cut
+  No 3D outlier detected.
+
+--- Step 2: Composite-jump (A/B/C) Geodesic NN ---
+  d0=31.62°, d_min=90.55° (to A:X-90·Z+90), margin=-58.93°
+  Class A candidates (8):
+    A:X-90·Z+90             d=  90.55°  margin= -58.93°
+    A:X-90·Y-90             d= 105.19°  margin= -73.57°
+    A:X-90·Y+90             d= 109.87°  margin= -78.25°
+    A:X+90·Y+90             d= 122.11°  margin= -90.49°
+    A:X-90·Z-90             d= 122.86°  margin= -91.24°
+    A:X+90·Z+90             d= 134.38°  margin=-102.76°
+    A:X+90·Z-90             d= 138.44°  margin=-106.82°
+    A:X+90·Y-90             d= 150.04°  margin=-118.42°
+  Class B candidates (6):
+    B:Y+90·X180             d= 151.43°  margin=-119.81°
+    B:Z-90·X180             d= 154.18°  margin=-122.55°
+    B:X+90·Y180             d= 161.65°  margin=-130.03°
+    B:Z+90·X180             d= 169.98°  margin=-138.36°
+    B:Y-90·X180             d= 172.66°  margin=-141.03°
+    B:X-90·Y180             d= 177.33°  margin=-145.71°
+
+--- Step 3: Single-axis-jump (D/E) Geodesic NN ---
+  d0=31.62°, d_min=66.62° (to D:X-90), margin=-34.99°
+  Class D candidates (6):
+    D:X-90                  d=  66.62°  margin= -34.99°
+    D:Z+90                  d=  78.99°  margin= -47.36°
+    D:Y+90                  d=  83.09°  margin= -51.47°
+    D:Y-90                  d= 104.49°  margin= -72.87°
+    D:Z-90                  d= 107.83°  margin= -76.20°
+    D:X+90                  d= 116.67°  margin= -85.04°
+  Class E candidates (3):
+    E:X180                  d= 154.61°  margin=-122.99°
+    E:Z180                  d= 165.15°  margin=-133.53°
+    E:Y180                  d= 168.95°  margin=-137.33°
+
+--- Candidate Ranking (top 4) ---
+  #1 step3/D D:X-90                  d=  66.62°  sort_key=  33.31° ×α  margin= -34.99°
+  #2 step3/E E:X180                  d= 154.61°  sort_key=  77.31° ×α  margin=-122.99°
+  #3 step2/A A:X-90·Z+90             d=  90.55°  sort_key=  90.55°  margin= -58.93°
+  #4 step2/B B:Y+90·X180             d= 151.43°  sort_key= 151.43°  margin=-119.81°
+  Best step absent: #1 margin -34.99° ≤ 0 (R_curr ≈ R_prev). No correction.
+  No correction applied for this frame.
+==================================================
+Processing Frame 12 (index 12)
+==================================================
+
+--- Step 1: Position Outlier Detection (Two Rounds) ---
+  Round 1: 2D mask center detection
+  No 2D outlier detected (mask center stable or criteria not met).
+  Round 2: 3D Hampel position detection
+    [Hampel diag] mu=0.03150, sigma=0.01565 (raw=0.01532), cv=0.468, k=3.0, cutoff=0.07847, tol=0.497
+    [Hampel diag] BC=0.02729<=cut, CD=0.03944<=cut, DE=0.03994<=cut
+  No 3D outlier detected.
+
+--- Step 2: Composite-jump (A/B/C) Geodesic NN ---
+  d0=17.53°, d_min=105.77° (to A:X-90·Z+90), margin=-88.24°
+  Class A candidates (8):
+    A:X-90·Z+90             d= 105.77°  margin= -88.24°
+    A:X-90·Y+90             d= 108.38°  margin= -90.85°
+    A:X-90·Y-90             d= 114.48°  margin= -96.94°
+    A:X-90·Z-90             d= 116.96°  margin= -99.42°
+    A:X+90·Y+90             d= 124.52°  margin=-106.98°
+    A:X+90·Z-90             d= 126.88°  margin=-109.34°
+    A:X+90·Z+90             d= 132.44°  margin=-114.90°
+    A:X+90·Y-90             d= 134.72°  margin=-117.19°
+  Class B candidates (6):
+    B:Z-90·X180             d= 163.73°  margin=-146.19°
+    B:Y+90·X180             d= 167.32°  margin=-149.78°
+    B:Y-90·X180             d= 170.30°  margin=-152.76°
+    B:X+90·Y180             d= 173.47°  margin=-155.93°
+    B:Z+90·X180             d= 173.87°  margin=-156.33°
+    B:X-90·Y180             d= 176.44°  margin=-158.91°
+
+--- Step 3: Single-axis-jump (D/E) Geodesic NN ---
+  d0=17.53°, d_min=74.43° (to D:X-90), margin=-56.90°
+  Class D candidates (6):
+    D:X-90                  d=  74.43°  margin= -56.90°
+    D:Y+90                  d=  84.05°  margin= -66.51°
+    D:Z+90                  d=  89.24°  margin= -71.70°
+    D:Z-90                  d=  93.39°  margin= -75.85°
+    D:Y-90                  d=  98.19°  margin= -80.65°
+    D:X+90                  d= 106.07°  margin= -88.54°
+  Class E candidates (3):
+    E:X180                  d= 164.15°  margin=-146.61°
+    E:Y180                  d= 172.86°  margin=-155.33°
+    E:Z180                  d= 177.90°  margin=-160.37°
+
+--- Candidate Ranking (top 4) ---
+  #1 step3/D D:X-90                  d=  74.43°  sort_key=  37.22° ×α  margin= -56.90°
+  #2 step3/E E:X180                  d= 164.15°  sort_key=  82.07° ×α  margin=-146.61°
+  #3 step2/A A:X-90·Z+90             d= 105.77°  sort_key= 105.77°  margin= -88.24°
+  #4 step2/B B:Z-90·X180             d= 163.73°  sort_key= 163.73°  margin=-146.19°
+  Best step absent: #1 margin -56.90° ≤ 0 (R_curr ≈ R_prev). No correction.
+  No correction applied for this frame.
+==================================================
+Processing Frame 13 (index 13)
+==================================================
+
+--- Step 1: Position Outlier Detection (Two Rounds) ---
+  Round 1: 2D mask center detection
+  No 2D outlier detected (mask center stable or criteria not met).
+  Round 2: 3D Hampel position detection
+    [Hampel diag] mu=0.03430, sigma=0.02613 (raw=0.02613), cv=0.610, k=3.0, cutoff=0.11270, tol=0.610
+    [Hampel diag] BC=0.03944<=cut, CD=0.03994<=cut, DE=0.02170<=cut
+  No 3D outlier detected.
+
+--- Step 2: Composite-jump (A/B/C) Geodesic NN ---
+  d0=8.84°, d_min=112.57° (to A:X-90·Z+90), margin=-103.72°
+  Class A candidates (8):
+    A:X-90·Z+90             d= 112.57°  margin=-103.72°
+    A:X-90·Y+90             d= 114.93°  margin=-106.09°
+    A:X+90·Y+90             d= 115.97°  margin=-107.13°
+    A:X+90·Z-90             d= 118.30°  margin=-109.45°
+    A:X-90·Y-90             d= 122.08°  margin=-113.24°
+    A:X-90·Z-90             d= 124.33°  margin=-115.49°
+    A:X+90·Z+90             d= 125.32°  margin=-116.48°
+    A:X+90·Y-90             d= 127.54°  margin=-118.70°
+  Class B candidates (6):
+    B:Z-90·X180             d= 172.23°  margin=-163.39°
+    B:X+90·Y180             d= 172.85°  margin=-164.01°
+    B:X-90·Y180             d= 175.66°  margin=-166.81°
+    B:Z+90·X180             d= 176.28°  margin=-167.43°
+    B:Y+90·X180             d= 176.58°  margin=-167.73°
+    B:Y-90·X180             d= 179.38°  margin=-170.53°
+
+--- Step 3: Single-axis-jump (D/E) Geodesic NN ---
+  d0=8.84°, d_min=81.93° (to D:Y+90), margin=-73.08°
+  Class D candidates (6):
+    D:Y+90                  d=  81.93°  margin= -73.08°
+    D:X-90                  d=  87.45°  margin= -78.61°
+    D:Z+90                  d=  88.35°  margin= -79.50°
+    D:Z-90                  d=  92.30°  margin= -83.46°
+    D:X+90                  d=  93.16°  margin= -84.31°
+    D:Y-90                  d=  98.18°  margin= -89.33°
+  Class E candidates (3):
+    E:Y180                  d= 171.87°  margin=-163.03°
+    E:X180                  d= 177.14°  margin=-168.30°
+    E:Z180                  d= 178.02°  margin=-169.17°
+
+--- Candidate Ranking (top 4) ---
+  #1 step3/D D:Y+90                  d=  81.93°  sort_key=  40.96° ×α  margin= -73.08°
+  #2 step3/E E:Y180                  d= 171.87°  sort_key=  85.94° ×α  margin=-163.03°
+  #3 step2/A A:X-90·Z+90             d= 112.57°  sort_key= 112.57°  margin=-103.72°
+  #4 step2/B B:Z-90·X180             d= 172.23°  sort_key= 172.23°  margin=-163.39°
+  Best step absent: #1 margin -73.08° ≤ 0 (R_curr ≈ R_prev). No correction.
+  No correction applied for this frame.
+==================================================
+Processing Frame 14 (index 14)
+==================================================
+
+--- Step 1: Position Outlier Detection (Two Rounds) ---
+  Round 1: 2D mask center detection
+  No 2D outlier detected (mask center stable or criteria not met).
+  Round 2: 3D Hampel position detection
+    [Hampel diag] mu=0.03337, sigma=0.01658 (raw=0.01039), cv=0.573, k=3.0, cutoff=0.08310, tol=0.573
+    [Hampel diag] BC=0.03994<=cut, CD=0.02170<=cut, DE=0.00533<=cut
+  No 3D outlier detected.
+
+--- Step 2: Composite-jump (A/B/C) Geodesic NN ---
+  d0=3.05°, d_min=117.07° (to A:X+90·Y+90), margin=-114.02°
+  Class A candidates (8):
+    A:X+90·Y+90             d= 117.07°  margin=-114.02°
+    A:X-90·Z+90             d= 118.25°  margin=-115.20°
+    A:X+90·Z+90             d= 119.34°  margin=-116.29°
+    A:X+90·Z-90             d= 119.55°  margin=-116.50°
+    A:X-90·Y-90             d= 120.49°  margin=-117.44°
+    A:X-90·Y+90             d= 120.71°  margin=-117.66°
+    A:X+90·Y-90             d= 121.79°  margin=-118.74°
+    A:X-90·Z-90             d= 122.93°  margin=-119.88°
+  Class B candidates (6):
+    B:X+90·Y180             d= 177.12°  margin=-174.07°
+    B:Y-90·X180             d= 177.79°  margin=-174.74°
+    B:Z+90·X180             d= 177.92°  margin=-174.87°
+    B:Y+90·X180             d= 179.20°  margin=-176.16°
+    B:Z-90·X180             d= 179.34°  margin=-176.29°
+    B:X-90·Y180             d= 179.87°  margin=-176.82°
+
+--- Step 3: Single-axis-jump (D/E) Geodesic NN ---
+  d0=3.05°, d_min=87.89° (to D:Z+90), margin=-84.84°
+  Class D candidates (6):
+    D:Z+90                  d=  87.89°  margin= -84.84°
+    D:Y+90                  d=  88.08°  margin= -85.03°
+    D:X+90                  d=  89.03°  margin= -85.98°
+    D:X-90                  d=  91.04°  margin= -87.99°
+    D:Y-90                  d=  91.96°  margin= -88.91°
+    D:Z-90                  d=  92.15°  margin= -89.10°
+  Class E candidates (3):
+    E:Z180                  d= 177.87°  margin=-174.82°
+    E:Y180                  d= 178.06°  margin=-175.01°
+    E:X180                  d= 179.00°  margin=-175.95°
+
+--- Candidate Ranking (top 4) ---
+  #1 step3/D D:Z+90                  d=  87.89°  sort_key=  43.95° ×α  margin= -84.84°
+  #2 step3/E E:Z180                  d= 177.87°  sort_key=  88.94° ×α  margin=-174.82°
+  #3 step2/A A:X+90·Y+90             d= 117.07°  sort_key= 117.07°  margin=-114.02°
+  #4 step2/B B:X+90·Y180             d= 177.12°  sort_key= 177.12°  margin=-174.07°
+  Best step absent: #1 margin -84.84° ≤ 0 (R_curr ≈ R_prev). No correction.
+  No correction applied for this frame.
+==================================================
+Processing Frame 15 (index 15)
+==================================================
+
+--- Step 1: Position Outlier Detection (Two Rounds) ---
+  Round 1: 2D mask center detection
+  No 2D outlier detected (mask center stable or criteria not met).
+  Round 2: 3D Hampel position detection
+    [Hampel diag] mu=0.03337, sigma=0.01658 (raw=0.00938), cv=0.474, k=3.0, cutoff=0.08310, tol=0.497
+    [Hampel diag] BC=0.02170<=cut, CD=0.00533<=cut, DE=0.00185<=cut
+  No 3D outlier detected.
+
+--- Step 2: Composite-jump (A/B/C) Geodesic NN ---
+  d0=4.07°, d_min=117.02° (to A:X+90·Y+90), margin=-112.95°
+  Class A candidates (8):
+    A:X+90·Y+90             d= 117.02°  margin=-112.95°
+    A:X-90·Z+90             d= 117.27°  margin=-113.20°
+    A:X+90·Z+90             d= 118.26°  margin=-114.19°
+    A:X-90·Y-90             d= 118.51°  margin=-114.44°
+    A:X+90·Z-90             d= 121.57°  margin=-117.50°
+    A:X-90·Y+90             d= 121.81°  margin=-117.74°
+    A:X+90·Y-90             d= 122.78°  margin=-118.71°
+    A:X-90·Z-90             d= 123.02°  margin=-118.95°
+  Class B candidates (6):
+    B:X+90·Y180             d= 176.48°  margin=-172.41°
+    B:Y-90·X180             d= 177.08°  margin=-173.01°
+    B:Y+90·X180             d= 177.38°  margin=-173.31°
+    B:X-90·Y180             d= 177.98°  margin=-173.91°
+    B:Z+90·X180             d= 179.10°  margin=-175.03°
+    B:Z-90·X180             d= 179.40°  margin=-175.33°
+
+--- Step 3: Single-axis-jump (D/E) Geodesic NN ---
+  d0=4.07°, d_min=86.08° (to D:Z+90), margin=-82.01°
+  Class D candidates (6):
+    D:Z+90                  d=  86.08°  margin= -82.01°
+    D:Y+90                  d=  89.01°  margin= -84.94°
+    D:X+90                  d=  89.86°  margin= -85.79°
+    D:X-90                  d=  90.28°  margin= -86.21°
+    D:Y-90                  d=  91.13°  margin= -87.06°
+    D:Z-90                  d=  93.93°  margin= -89.86°
+  Class E candidates (3):
+    E:Z180                  d= 176.08°  margin=-172.01°
+    E:Y180                  d= 178.94°  margin=-174.87°
+    E:X180                  d= 179.79°  margin=-175.72°
+
+--- Candidate Ranking (top 4) ---
+  #1 step3/D D:Z+90                  d=  86.08°  sort_key=  43.04° ×α  margin= -82.01°
+  #2 step3/E E:Z180                  d= 176.08°  sort_key=  88.04° ×α  margin=-172.01°
+  #3 step2/A A:X+90·Y+90             d= 117.02°  sort_key= 117.02°  margin=-112.95°
+  #4 step2/B B:X+90·Y180             d= 176.48°  sort_key= 176.48°  margin=-172.41°
+  Best step absent: #1 margin -82.01° ≤ 0 (R_curr ≈ R_prev). No correction.
+  No correction applied for this frame.
+==================================================
+Processing Frame 16 (index 16)
+==================================================
+
+--- Step 1: Position Outlier Detection (Two Rounds) ---
+  Round 1: 2D mask center detection
+  No 2D outlier detected (mask center stable or criteria not met).
+  Round 2: 3D Hampel position detection
+    [Hampel diag] mu=0.03057, sigma=0.01519 (raw=0.01353), cv=0.509, k=3.0, cutoff=0.07613, tol=0.509
+    [Hampel diag] BC=0.00533<=cut, CD=0.00185<=cut, DE=0.00681<=cut
+  No 3D outlier detected.
+
+--- Step 2: Composite-jump (A/B/C) Geodesic NN ---
+  d0=4.08°, d_min=116.10° (to A:X-90·Z-90), margin=-112.02°
+  Class A candidates (8):
+    A:X-90·Z-90             d= 116.10°  margin=-112.02°
+    A:X-90·Y+90             d= 117.60°  margin=-113.52°
+    A:X+90·Y-90             d= 119.28°  margin=-115.20°
+    A:X-90·Y-90             d= 119.33°  margin=-115.25°
+    A:X+90·Z-90             d= 120.75°  margin=-116.67°
+    A:X-90·Z+90             d= 120.80°  margin=-116.72°
+    A:X+90·Z+90             d= 122.46°  margin=-118.37°
+    A:X+90·Y+90             d= 123.91°  margin=-119.82°
+  Class B candidates (6):
+    B:Y-90·X180             d= 176.12°  margin=-172.04°
+    B:X+90·Y180             d= 177.15°  margin=-173.07°
+    B:Z+90·X180             d= 177.17°  margin=-173.09°
+    B:X-90·Y180             d= 178.95°  margin=-174.87°
+    B:Z-90·X180             d= 178.98°  margin=-174.89°
+    B:Y+90·X180             d= 179.98°  margin=-175.90°
+
+--- Step 3: Single-axis-jump (D/E) Geodesic NN ---
+  d0=4.08°, d_min=87.28° (to D:Z-90), margin=-83.20°
+  Class D candidates (6):
+    D:Z-90                  d=  87.28°  margin= -83.20°
+    D:X-90                  d=  87.32°  margin= -83.24°
+    D:Y-90                  d=  88.79°  margin= -84.71°
+    D:Y+90                  d=  91.34°  margin= -87.26°
+    D:X+90                  d=  92.76°  margin= -88.68°
+    D:Z+90                  d=  92.80°  margin= -88.72°
+  Class E candidates (3):
+    E:Z180                  d= 177.24°  margin=-173.16°
+    E:X180                  d= 177.28°  margin=-173.20°
+    E:Y180                  d= 178.73°  margin=-174.64°
+
+--- Candidate Ranking (top 4) ---
+  #1 step3/D D:Z-90                  d=  87.28°  sort_key=  43.64° ×α  margin= -83.20°
+  #2 step3/E E:Z180                  d= 177.24°  sort_key=  88.62° ×α  margin=-173.16°
+  #3 step2/A A:X-90·Z-90             d= 116.10°  sort_key= 116.10°  margin=-112.02°
+  #4 step2/B B:Y-90·X180             d= 176.12°  sort_key= 176.12°  margin=-172.04°
+  Best step absent: #1 margin -83.20° ≤ 0 (R_curr ≈ R_prev). No correction.
+  No correction applied for this frame.
+==================================================
+Processing Frame 17 (index 17)
+==================================================
+
+--- Step 1: Position Outlier Detection (Two Rounds) ---
+  Round 1: 2D mask center detection
+  No 2D outlier detected (mask center stable or criteria not met).
+  Round 2: 3D Hampel position detection
+    [Hampel diag] mu=0.01424, sigma=0.01213 (raw=0.01213), cv=0.758, k=3.0, cutoff=0.05063, tol=0.758
+    [Hampel diag] BC=0.00185<=cut, CD=0.00681<=cut, DE=0.00686<=cut
+  No 3D outlier detected.
+
+--- Step 2: Composite-jump (A/B/C) Geodesic NN ---
+  d0=1.81°, d_min=118.57° (to A:X-90·Y+90), margin=-116.76°
+  Class A candidates (8):
+    A:X-90·Y+90             d= 118.57°  margin=-116.76°
+    A:X+90·Z-90             d= 118.94°  margin=-117.13°
+    A:X-90·Z+90             d= 119.08°  margin=-117.27°
+    A:X+90·Y+90             d= 119.44°  margin=-117.63°
+    A:X-90·Z-90             d= 120.57°  margin=-118.76°
+    A:X+90·Y-90             d= 120.94°  margin=-119.13°
+    A:X-90·Y-90             d= 121.07°  margin=-119.26°
+    A:X+90·Z+90             d= 121.44°  margin=-119.63°
+  Class B candidates (6):
+    B:X-90·Y180             d= 178.47°  margin=-176.66°
+    B:Z-90·X180             d= 178.55°  margin=-176.74°
+    B:Z+90·X180             d= 179.00°  margin=-177.19°
+    B:X+90·Y180             d= 179.09°  margin=-177.28°
+    B:Y-90·X180             d= 179.47°  margin=-177.66°
+    B:Y+90·X180             d= 179.92°  margin=-178.11°
+
+--- Step 3: Single-axis-jump (D/E) Geodesic NN ---
+  d0=1.81°, d_min=88.27° (to D:Y+90), margin=-86.46°
+  Class D candidates (6):
+    D:Y+90                  d=  88.27°  margin= -86.46°
+    D:Z-90                  d=  89.58°  margin= -87.77°
+    D:X-90                  d=  89.70°  margin= -87.89°
+    D:X+90                  d=  90.33°  margin= -88.52°
+    D:Z+90                  d=  90.45°  margin= -88.64°
+    D:Y-90                  d=  91.73°  margin= -89.92°
+  Class E candidates (3):
+    E:Y180                  d= 178.27°  margin=-176.46°
+    E:Z180                  d= 179.57°  margin=-177.76°
+    E:X180                  d= 179.68°  margin=-177.87°
+
+--- Candidate Ranking (top 4) ---
+  #1 step3/D D:Y+90                  d=  88.27°  sort_key=  44.14° ×α  margin= -86.46°
+  #2 step3/E E:Y180                  d= 178.27°  sort_key=  89.14° ×α  margin=-176.46°
+  #3 step2/A A:X-90·Y+90             d= 118.57°  sort_key= 118.57°  margin=-116.76°
+  #4 step2/B B:X-90·Y180             d= 178.47°  sort_key= 178.47°  margin=-176.66°
+  Best step absent: #1 margin -86.46° ≤ 0 (R_curr ≈ R_prev). No correction.
+  No correction applied for this frame.
+==================================================
+Processing Frame 18 (index 18)
+==================================================
+
+--- Step 1: Position Outlier Detection (Two Rounds) ---
+  Round 1: 2D mask center detection
+  No 2D outlier detected (mask center stable or criteria not met).
+  Round 2: 3D Hampel position detection
+    [Hampel diag] mu=0.00359, sigma=0.00350 (raw=0.00350), cv=1.146, k=3.0, cutoff=0.01410, tol=0.891
+    [Hampel diag] BC=0.00681<=cut, CD=0.00686<=cut, DE=0.00678<=cut
+  No 3D outlier detected.
+
+--- Step 2: Composite-jump (A/B/C) Geodesic NN ---
+  d0=3.75°, d_min=117.24° (to A:X-90·Z+90), margin=-113.50°
+  Class A candidates (8):
+    A:X-90·Z+90             d= 117.24°  margin=-113.50°
+    A:X+90·Y+90             d= 117.49°  margin=-113.75°
+    A:X-90·Y-90             d= 118.39°  margin=-114.64°
+    A:X+90·Z+90             d= 118.64°  margin=-114.89°
+    A:X-90·Y+90             d= 121.42°  margin=-117.68°
+    A:X+90·Z-90             d= 121.67°  margin=-117.92°
+    A:X-90·Z-90             d= 122.54°  margin=-118.80°
+    A:X+90·Y-90             d= 122.79°  margin=-119.04°
+  Class B candidates (6):
+    B:X+90·Y180             d= 176.75°  margin=-173.01°
+    B:Y+90·X180             d= 177.30°  margin=-173.55°
+    B:Y-90·X180             d= 177.60°  margin=-173.85°
+    B:X-90·Y180             d= 178.14°  margin=-174.39°
+    B:Z-90·X180             d= 179.15°  margin=-175.41°
+    B:Z+90·X180             d= 179.46°  margin=-175.71°
+
+--- Step 3: Single-axis-jump (D/E) Geodesic NN ---
+  d0=3.75°, d_min=86.40° (to D:Z+90), margin=-82.65°
+  Class D candidates (6):
+    D:Z+90                  d=  86.40°  margin= -82.65°
+    D:Y+90                  d=  89.08°  margin= -85.33°
+    D:X-90                  d=  89.85°  margin= -86.10°
+    D:X+90                  d=  90.28°  margin= -86.53°
+    D:Y-90                  d=  91.04°  margin= -87.29°
+    D:Z-90                  d=  93.61°  margin= -89.87°
+  Class E candidates (3):
+    E:Z180                  d= 176.39°  margin=-172.64°
+    E:Y180                  d= 179.02°  margin=-175.27°
+    E:X180                  d= 179.78°  margin=-176.04°
+
+--- Candidate Ranking (top 4) ---
+  #1 step3/D D:Z+90                  d=  86.40°  sort_key=  43.20° ×α  margin= -82.65°
+  #2 step3/E E:Z180                  d= 176.39°  sort_key=  88.20° ×α  margin=-172.64°
+  #3 step2/A A:X-90·Z+90             d= 117.24°  sort_key= 117.24°  margin=-113.50°
+  #4 step2/B B:X+90·Y180             d= 176.75°  sort_key= 176.75°  margin=-173.01°
+  Best step absent: #1 margin -82.65° ≤ 0 (R_curr ≈ R_prev). No correction.
+  No correction applied for this frame.
+==================================================
+Processing Frame 19 (index 19)
+==================================================
+
+--- Step 1: Position Outlier Detection (Two Rounds) ---
+  Round 1: 2D mask center detection
+    Gate-1 triggered: area_deviation=False, axis_outlier=True
+    Adaptive threshold calculation: adaptive (avg_diagonal=197.8px × 0.3 = 59.4px)
+    Threshold used: 59.4px
+    Gate-2 (center dist vs threshold 59.4px): prev-next=12.8px, curr-prev=4.7px, curr-next=8.5px
+  No 2D outlier detected (mask center stable or criteria not met).
+  Round 2: 3D Hampel position detection
+    [Hampel diag] mu=0.00383, sigma=0.00258 (raw=0.00258), cv=0.506, k=3.0, cutoff=0.01158, tol=0.506
+    [Hampel diag] BC=0.00686<=cut, CD=0.00678<=cut, DE=0.00061<=cut
+  No 3D outlier detected.
+
+--- Step 2: Composite-jump (A/B/C) Geodesic NN ---
+  d0=3.30°, d_min=117.87° (to A:X-90·Y-90), margin=-114.57°
+  Class A candidates (8):
+    A:X-90·Y-90             d= 117.87°  margin=-114.57°
+    A:X-90·Z+90             d= 118.02°  margin=-114.73°
+    A:X+90·Z+90             d= 118.23°  margin=-114.93°
+    A:X+90·Y+90             d= 118.38°  margin=-115.08°
+    A:X-90·Z-90             d= 121.66°  margin=-118.36°
+    A:X-90·Y+90             d= 121.81°  margin=-118.51°
+    A:X+90·Y-90             d= 122.01°  margin=-118.71°
+    A:X+90·Z-90             d= 122.16°  margin=-118.87°
+  Class B candidates (6):
+    B:Y+90·X180             d= 177.46°  margin=-174.17°
+    B:X-90·Y180             d= 177.59°  margin=-174.29°
+    B:X+90·Y180             d= 177.77°  margin=-174.48°
+    B:Y-90·X180             d= 177.90°  margin=-174.60°
+    B:Z+90·X180             d= 179.69°  margin=-176.39°
+    B:Z-90·X180             d= 179.87°  margin=-176.58°
+
+--- Step 3: Single-axis-jump (D/E) Geodesic NN ---
+  d0=3.30°, d_min=86.72° (to D:Z+90), margin=-83.42°
+  Class D candidates (6):
+    D:Z+90                  d=  86.72°  margin= -83.42°
+    D:X-90                  d=  89.74°  margin= -86.44°
+    D:Y-90                  d=  89.91°  margin= -86.62°
+    D:Y+90                  d=  90.18°  margin= -86.88°
+    D:X+90                  d=  90.35°  margin= -87.06°
+    D:Z-90                  d=  93.28°  margin= -89.98°
+  Class E candidates (3):
+    E:Z180                  d= 176.72°  margin=-173.42°
+    E:X180                  d= 179.69°  margin=-176.39°
+    E:Y180                  d= 179.87°  margin=-176.57°
+
+--- Candidate Ranking (top 4) ---
+  #1 step3/D D:Z+90                  d=  86.72°  sort_key=  43.36° ×α  margin= -83.42°
+  #2 step3/E E:Z180                  d= 176.72°  sort_key=  88.36° ×α  margin=-173.42°
+  #3 step2/A A:X-90·Y-90             d= 117.87°  sort_key= 117.87°  margin=-114.57°
+  #4 step2/B B:Y+90·X180             d= 177.46°  sort_key= 177.46°  margin=-174.17°
+  Best step absent: #1 margin -83.42° ≤ 0 (R_curr ≈ R_prev). No correction.
+  No correction applied for this frame.
+==================================================
+Processing Frame 20 (index 20)
+==================================================
+
+--- Step 1: Position Outlier Detection (Two Rounds) ---
+  Round 1: 2D mask center detection
+    Gate-1 triggered: area_deviation=False, axis_outlier=True
+    Adaptive threshold calculation: adaptive (avg_diagonal=198.1px × 0.3 = 59.4px)
+    Threshold used: 59.4px
+    Gate-2 (center dist vs threshold 59.4px): prev-next=8.7px, curr-prev=8.5px, curr-next=0.2px
+  No 2D outlier detected (mask center stable or criteria not met).
+  Round 2: 3D Hampel position detection
+    [Hampel diag] mu=0.00681, sigma=0.00338 (raw=0.00008), cv=0.454, k=3.0, cutoff=0.01696, tol=0.497
+    [Hampel diag] BC=0.00678<=cut, CD=0.00061<=cut, DE=0.00233<=cut
+  No 3D outlier detected.
+
+--- Step 2: Composite-jump (A/B/C) Geodesic NN ---
+  d0=89.23°, d_min=86.26° (to A:X-90·Y-90), margin=2.97°
+  Class A candidates (8):
+    A:X-90·Y-90             d=  86.26°  margin=  +2.97°
+    A:X-90·Z+90             d=  88.75°  margin=  +0.48°
+    A:X-90·Z-90             d=  91.38°  margin=  -2.15°
+    A:X-90·Y+90             d=  93.76°  margin=  -4.54°
+    A:X+90·Z+90             d= 176.75°  margin= -87.52°
+    A:X+90·Z-90             d= 177.94°  margin= -88.71°
+    A:X+90·Y+90             d= 178.48°  margin= -89.25°
+    A:X+90·Y-90             d= 179.66°  margin= -90.44°
+  Class B candidates (6):
+    B:Y+90·X180             d= 117.59°  margin= -28.36°
+    B:Z+90·X180             d= 119.12°  margin= -29.89°
+    B:Z-90·X180             d= 121.93°  margin= -32.70°
+    B:Y-90·X180             d= 123.42°  margin= -34.19°
+    B:X-90·Y180             d= 176.25°  margin= -87.02°
+    B:X+90·Y180             d= 178.69°  margin= -89.46°
+
+--- Step 3: Single-axis-jump (D/E) Geodesic NN ---
+  d0=89.23°, d_min=4.07° (to D:X-90), margin=85.16°
+  Class D candidates (6):
+    D:X-90                  d=   4.07°  margin= +85.16°
+    D:Z+90                  d= 116.60°  margin= -27.37°
+    D:Y-90                  d= 118.14°  margin= -28.91°
+    D:Y+90                  d= 120.96°  margin= -31.73°
+    D:Z-90                  d= 122.47°  margin= -33.24°
+    D:X+90                  d= 179.16°  margin= -89.93°
+  Class E candidates (3):
+    E:X180                  d=  90.91°  margin=  -1.68°
+    E:Z180                  d= 176.42°  margin= -87.19°
+    E:Y180                  d= 178.27°  margin= -89.04°
+
+--- Candidate Ranking (top 4) ---
+  #1 step3/D D:X-90                  d=   4.07°  sort_key=   2.03° ×α  margin= +85.16°
+  #2 step3/E E:X180                  d=  90.91°  sort_key=  45.45° ×α  margin=  -1.68°
+  #3 step2/A A:X-90·Y-90             d=  86.26°  sort_key=  86.26°  margin=  +2.97°
+  #4 step2/B B:Y+90·X180             d= 117.59°  sort_key= 117.59°  margin= -28.36°
+  Best step = step3; not elongated → 仅 top-1 进 Step 4 (旧行为)。
+
+--- Step 4: Projection Validation (per candidate) ---
+
+  >> Trying #1: step3/D D:X-90 (d=4.07°, margin=+85.16°, conf=0.954)
+  ⚠ Temporal smoothing correction triggered:
+    - Prev/Next masks similarity: IOU=0.5581, Area_sim=0.9824
+    - Current vs Prev: IOU=0.5596, Area_sim=0.9945
+    - Current vs Next: IOU=0.8238, Area_sim=0.9878
+    - Mask area is not need to be corrected
+  Elongation check: sqrt(λ2/λ1)=0.888 (threshold=0.60) → not elongated
+  Projection area before: 12416 pixels, area after: 12584 pixels
+  IoU: 0.6136, Area similarity: 0.9866
+  Adaptive thresholds: confidence=0.954 → τ_area=0.609, τ_iou=0.000
+  ✓ accepted (area_sim 0.987 >= 0.609 AND iou 0.614 >= 0.000)
+  ✓ Candidate #1 passed Step 4. Stopping at first pass (排序更靠前即更优).
+  -> Final accepted: step3/D D:X-90.
+==================================================
+Processing Frame 21 (index 21)
+==================================================
+
+--- Step 1: Position Outlier Detection (Two Rounds) ---
+  Round 1: 2D mask center detection
+  No 2D outlier detected (mask center stable or criteria not met).
+  Round 2: 3D Hampel position detection
+  No 3D outlier detected.
+
+--- Step 2: Composite-jump (A/B/C) Geodesic NN ---
+  d0=89.59°, d_min=89.88° (to A:X-90·Y+90), margin=-0.29°
+  Class A candidates (8):
+    A:X-90·Y+90             d=  89.88°  margin=  -0.29°
+    A:X-90·Z+90             d=  89.89°  margin=  -0.30°
+    A:X-90·Z-90             d=  90.11°  margin=  -0.51°
+    A:X-90·Y-90             d=  90.12°  margin=  -0.53°
+    A:X+90·Z-90             d= 179.63°  margin= -90.03°
+    A:X+90·Y+90             d= 179.64°  margin= -90.04°
+    A:X+90·Y-90             d= 179.79°  margin= -90.19°
+    A:X+90·Z+90             d= 179.80°  margin= -90.21°
+  Class B candidates (6):
+    B:Z-90·X180             d= 120.10°  margin= -30.51°
+    B:Y-90·X180             d= 120.23°  margin= -30.63°
+    B:Y+90·X180             d= 120.24°  margin= -30.65°
+    B:Z+90·X180             d= 120.37°  margin= -30.77°
+    B:X-90·Y180             d= 179.88°  margin= -90.29°
+    B:X+90·Y180             d= 179.89°  margin= -90.30°
+
+--- Step 3: Single-axis-jump (D/E) Geodesic NN ---
+  d0=89.59°, d_min=0.44° (to D:X-90), margin=89.15°
+  Class D candidates (6):
+    D:X-90                  d=   0.44°  margin= +89.15°
+    D:Y+90                  d= 119.63°  margin= -30.04°
+    D:Z-90                  d= 119.76°  margin= -30.16°
+    D:Z+90                  d= 119.77°  margin= -30.18°
+    D:Y-90                  d= 119.90°  margin= -30.30°
+    D:X+90                  d= 179.59°  margin= -90.00°
+  Class E candidates (3):
+    E:X180                  d=  90.41°  margin=  -0.81°
+    E:Y180                  d= 179.84°  margin= -90.24°
+    E:Z180                  d= 179.98°  margin= -90.38°
+
+--- Candidate Ranking (top 4) ---
+  #1 step3/D D:X-90                  d=   0.44°  sort_key=   0.22° ×α  margin= +89.15°
+  #2 step3/E E:X180                  d=  90.41°  sort_key=  45.20° ×α  margin=  -0.81°
+  #3 step2/A A:X-90·Y+90             d=  89.88°  sort_key=  89.88°  margin=  -0.29°
+  #4 step2/B B:Z-90·X180             d= 120.10°  sort_key= 120.10°  margin= -30.51°
+  Best step = step3; not elongated → 仅 top-1 进 Step 4 (旧行为)。
+
+--- Step 4: Projection Validation (per candidate) ---
+
+  >> Trying #1: step3/D D:X-90 (d=0.44°, margin=+89.15°, conf=0.995)
+  ⚠ Temporal smoothing correction triggered:
+    - Prev/Next masks similarity: IOU=0.6096, Area_sim=0.9767
+    - Current vs Prev: IOU=0.8238, Area_sim=0.9878
+    - Current vs Next: IOU=0.6055, Area_sim=0.9648
+    - Mask area is not need to be corrected
+  Elongation check: sqrt(λ2/λ1)=0.888 (threshold=0.60) → not elongated
+  Projection area before: 12265 pixels, area after: 12591 pixels
+  IoU: 0.6095, Area similarity: 0.9741
+  Adaptive thresholds: confidence=0.995 → τ_area=0.601, τ_iou=0.000
+  ✓ accepted (area_sim 0.974 >= 0.601 AND iou 0.610 >= 0.000)
+  ✓ Candidate #1 passed Step 4. Stopping at first pass (排序更靠前即更优).
+  -> Final accepted: step3/D D:X-90.
+==================================================
+Processing Frame 22 (index 22)
+==================================================
+
+--- Step 1: Position Outlier Detection (Two Rounds) ---
+  Round 1: 2D mask center detection
+  No 2D outlier detected (mask center stable or criteria not met).
+  Round 2: 3D Hampel position detection
+  No 3D outlier detected.
+
+--- Step 2: Composite-jump (A/B/C) Geodesic NN ---
+  d0=1.62°, d_min=118.60° (to A:X-90·Z-90), margin=-116.97°
+  Class A candidates (8):
+    A:X-90·Z-90             d= 118.60°  margin=-116.97°
+    A:X-90·Y+90             d= 119.05°  margin=-117.43°
+    A:X-90·Y-90             d= 119.26°  margin=-117.64°
+    A:X-90·Z+90             d= 119.72°  margin=-118.09°
+    A:X+90·Y-90             d= 120.30°  margin=-118.67°
+    A:X+90·Z-90             d= 120.75°  margin=-119.12°
+    A:X+90·Z+90             d= 120.96°  margin=-119.33°
+    A:X+90·Y+90             d= 121.41°  margin=-119.78°
+  Class B candidates (6):
+    B:Y-90·X180             d= 178.56°  margin=-176.93°
+    B:Z+90·X180             d= 178.69°  margin=-177.06°
+    B:Z-90·X180             d= 179.24°  margin=-177.61°
+    B:X+90·Y180             d= 179.32°  margin=-177.69°
+    B:Y+90·X180             d= 179.37°  margin=-177.74°
+    B:X-90·Y180             d= 179.87°  margin=-178.24°
+
+--- Step 3: Single-axis-jump (D/E) Geodesic NN ---
+  d0=1.62°, d_min=88.53° (to D:X-90), margin=-86.91°
+  Class D candidates (6):
+    D:X-90                  d=  88.53°  margin= -86.91°
+    D:Z-90                  d=  89.44°  margin= -87.81°
+    D:Y-90                  d=  89.62°  margin= -88.00°
+    D:Y+90                  d=  90.40°  margin= -88.78°
+    D:Z+90                  d=  90.58°  margin= -88.96°
+    D:X+90                  d=  91.47°  margin= -89.85°
+  Class E candidates (3):
+    E:X180                  d= 178.53°  margin=-176.91°
+    E:Z180                  d= 179.43°  margin=-177.80°
+    E:Y180                  d= 179.61°  margin=-177.98°
+
+--- Candidate Ranking (top 4) ---
+  #1 step3/D D:X-90                  d=  88.53°  sort_key=  44.27° ×α  margin= -86.91°
+  #2 step3/E E:X180                  d= 178.53°  sort_key=  89.27° ×α  margin=-176.91°
+  #3 step2/A A:X-90·Z-90             d= 118.60°  sort_key= 118.60°  margin=-116.97°
+  #4 step2/B B:Y-90·X180             d= 178.56°  sort_key= 178.56°  margin=-176.93°
+  Best step absent: #1 margin -86.91° ≤ 0 (R_curr ≈ R_prev). No correction.
+  No correction applied for this frame.

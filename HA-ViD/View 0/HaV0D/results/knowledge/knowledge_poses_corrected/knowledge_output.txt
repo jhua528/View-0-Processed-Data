@@ -1,0 +1,13 @@
+TASK SEQUENCE:
+--------------------------------------------------------------------------------
+
+1. Approach Manipulated Object [Frames 0-3]
+2. Grasp Manipulated Object [Frames 3-4]
+3. Move Manipulated Object [Frames 4-15] (with rotation: Frames 5-12)
+
+FINAL STATE:
+--------------------------------------------------------------------------------
+
+Manipulated Object (local frame):
+  - Position change: move along -X 0.0915m, move along -Y 0.0315m
+  - Orientation: object mainly rotated (X-axis (roll) -90.18°, Z-axis (yaw) +22.77°)
