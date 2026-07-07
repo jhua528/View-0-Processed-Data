@@ -9,16 +9,16 @@
       "enable_adaptive_thresholds": true,
       "thresholds_used": {
         "translation_threshold": 0.0178297758102417,
-        "rotation_threshold": 56.58647630926433,
+        "rotation_threshold": 64.07376750019075,
         "velocity_threshold": 0.01158251278102398,
         "relative_position_threshold": 0.0193041879683733,
         "contact_tolerance": 0.0026456283961384585,
         "distance_contact_threshold": 0.025660086292490274,
         "describe_trans_threshold": 0.0009170627593994141,
-        "describe_rot_threshold": 6.326949353366165,
+        "describe_rot_threshold": 6.206574576893317,
         "static_trans_threshold": 0.0178297758102417,
-        "static_rot_threshold": 56.58647630926433,
-        "dominant_rot_threshold": 88.87349630987065,
+        "static_rot_threshold": 64.07376750019075,
+        "dominant_rot_threshold": 59.9909309265484,
         "min_event_length": 2,
         "axis_static_threshold": 11.010044345308994,
         "axis_similarity_threshold": 4.997012447650781
@@ -45,25 +45,16 @@
           24
         ]
       ],
-      "rotation_events": [
-        [
-          17,
-          18
-        ]
-      ],
+      "rotation_events": [],
       "non_rotation_events": [
         [
           0,
-          16
-        ],
-        [
-          19,
           24
         ]
       ],
       "pose_change_analysis": {
         "motion_type": "rotation-dominant",
-        "summary": "object mainly rotated (X-axis (roll) -145.67°, Y-axis (pitch) +13.86°, Z-axis (yaw) +104.91°)",
+        "summary": "object mainly rotated (X-axis (roll) +66.38°, Y-axis (pitch) -53.30°, Z-axis (yaw) +34.24°)",
         "translation": {
           "vector_xyz": [
             0.14545756578445435,
@@ -93,16 +84,16 @@
           }
         },
         "rotation": {
-          "total_angle_deg": 170.00285422972883,
+          "total_angle_deg": 100.03611896985349,
           "euler_angles_xyz_deg": [
-            -145.6731271462514,
-            13.855590142915139,
-            104.9131058401757
+            66.37569639191388,
+            -53.302728740947586,
+            34.23910310168111
           ],
-          "roll_x_deg": -145.6731271462514,
-          "pitch_y_deg": 13.855590142915139,
-          "yaw_z_deg": 104.9131058401757,
-          "description": "X-axis (roll) -145.67°, Y-axis (pitch) +13.86°, Z-axis (yaw) +104.91°"
+          "roll_x_deg": 66.37569639191388,
+          "pitch_y_deg": -53.302728740947586,
+          "yaw_z_deg": 34.23910310168111,
+          "description": "X-axis (roll) +66.38°, Y-axis (pitch) -53.30°, Z-axis (yaw) +34.24°"
         },
         "frame_count": 25,
         "initial_frame": 0,
@@ -273,11 +264,11 @@
       },
       "relative_orientation": {
         "euler_xyz_deg": [
-          -5.968109159956775,
-          81.0165512018963,
-          56.570625159091236
+          0.9416978176635218,
+          8.934353590856542,
+          -117.38767454782779
         ],
-        "description": "X-axis (roll) -5.97°, Y-axis (pitch) +81.02°, Z-axis (yaw) +56.57°"
+        "description": "Y-axis (pitch) +8.93°, Z-axis (yaw) -117.39°"
       },
       "frame_count": 25,
       "initial_frame": 0,

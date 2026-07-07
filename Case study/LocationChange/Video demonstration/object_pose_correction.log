@@ -8,7 +8,7 @@ Object Pose Correction Log for obj 1
   Trigger: d_min(R_rel·J⁻¹) < d_0(R_rel)
   Step 2 = composite jump (A/B/C) ; Step 3 = single-axis jump (D/E)
   Step 2/3 tie-break: pick Step 2 only if d_min(s2) < α · d_min(s3), α=0.50
-  Step 4: warm-up 17 frames then iou_floor/tau_area_base adapt from observed (iou, area) Q25
+  Step 4: warm-up 8 frames then iou_floor/tau_area_base adapt from observed (iou, area) Q25
   Switches: step1=True, step2=True, step3=True, step4=True
 
 --- Sequence-level elongation: sqrt(λ2/λ1)=0.266 (threshold=0.60) → elongated
@@ -96,10 +96,6 @@ Processing Frame 2 (index 2)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=185.6px × 0.3 = 55.7px)
-    Threshold used: 55.7px
-    Gate-2 (center dist vs threshold 55.7px): prev-next=1.0px, curr-prev=0.6px, curr-next=1.4px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
   No 3D outlier detected.
@@ -150,14 +146,8 @@ Processing Frame 3 (index 3)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=187.4px × 0.3 = 56.2px)
-    Threshold used: 56.2px
-    Gate-2 (center dist vs threshold 56.2px): prev-next=3.9px, curr-prev=1.8px, curr-next=2.7px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00067, sigma=0.00023 (raw=0.00021), cv=0.431, k=3.0, cutoff=0.00137, tol=0.431
-    [Hampel diag] BC=0.00072<=cut, CD=0.00123<=cut, DE=0.00116<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -206,14 +196,8 @@ Processing Frame 4 (index 4)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=186.4px × 0.3 = 55.9px)
-    Threshold used: 55.9px
-    Gate-2 (center dist vs threshold 55.9px): prev-next=0.5px, curr-prev=2.6px, curr-next=2.2px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00074, sigma=0.00026 (raw=0.00017), cv=0.375, k=3.0, cutoff=0.00151, tol=0.375
-    [Hampel diag] BC=0.00123<=cut, CD=0.00116<=cut, DE=0.00067<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -262,14 +246,8 @@ Processing Frame 5 (index 5)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=186.9px × 0.3 = 56.1px)
-    Threshold used: 56.1px
-    Gate-2 (center dist vs threshold 56.1px): prev-next=1.5px, curr-prev=2.2px, curr-next=1.6px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00070, sigma=0.00025 (raw=0.00014), cv=0.335, k=3.0, cutoff=0.00145, tol=0.351
-    [Hampel diag] BC=0.00116<=cut, CD=0.00067<=cut, DE=0.00075<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -318,14 +296,8 @@ Processing Frame 6 (index 6)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=186.3px × 0.3 = 55.9px)
-    Threshold used: 55.9px
-    Gate-2 (center dist vs threshold 55.9px): prev-next=0.7px, curr-prev=1.6px, curr-next=0.9px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00095, sigma=0.00033 (raw=0.00033), cv=0.244, k=3.0, cutoff=0.00195, tol=0.351
-    [Hampel diag] BC=0.00067<=cut, CD=0.00075<=cut, DE=0.00069<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -376,8 +348,6 @@ Processing Frame 7 (index 7)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00091, sigma=0.00042 (raw=0.00042), cv=0.358, k=3.0, cutoff=0.00217, tol=0.358
-    [Hampel diag] BC=0.00075<=cut, CD=0.00069<=cut, DE=0.00074<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -426,14 +396,8 @@ Processing Frame 8 (index 8)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=185.8px × 0.3 = 55.8px)
-    Threshold used: 55.8px
-    Gate-2 (center dist vs threshold 55.8px): prev-next=2.1px, curr-prev=1.7px, curr-next=0.8px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00071, sigma=0.00025 (raw=0.00011), cv=0.268, k=3.0, cutoff=0.00146, tol=0.351
-    [Hampel diag] BC=0.00069<=cut, CD=0.00074<=cut, DE=0.00048<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -482,14 +446,8 @@ Processing Frame 9 (index 9)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=186.4px × 0.3 = 55.9px)
-    Threshold used: 55.9px
-    Gate-2 (center dist vs threshold 55.9px): prev-next=1.5px, curr-prev=0.7px, curr-next=0.9px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00068, sigma=0.00024 (raw=0.00006), cv=0.134, k=3.0, cutoff=0.00140, tol=0.351
-    [Hampel diag] BC=0.00074<=cut, CD=0.00048<=cut, DE=0.00061<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -538,14 +496,8 @@ Processing Frame 10 (index 10)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=186.2px × 0.3 = 55.8px)
-    Threshold used: 55.8px
-    Gate-2 (center dist vs threshold 55.8px): prev-next=0.2px, curr-prev=1.1px, curr-next=1.3px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00071, sigma=0.00025 (raw=0.00005), cv=0.342, k=3.0, cutoff=0.00147, tol=0.351
-    [Hampel diag] BC=0.00048<=cut, CD=0.00061<=cut, DE=0.00051<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -594,14 +546,8 @@ Processing Frame 11 (index 11)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=186.7px × 0.3 = 56.0px)
-    Threshold used: 56.0px
-    Gate-2 (center dist vs threshold 56.0px): prev-next=1.0px, curr-prev=1.4px, curr-next=0.7px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00071, sigma=0.00025 (raw=0.00019), cv=0.279, k=3.0, cutoff=0.00147, tol=0.351
-    [Hampel diag] BC=0.00061<=cut, CD=0.00051<=cut, DE=0.00025<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -652,8 +598,6 @@ Processing Frame 12 (index 12)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00067, sigma=0.00024 (raw=0.00019), cv=0.483, k=3.0, cutoff=0.00139, tol=0.483
-    [Hampel diag] BC=0.00051<=cut, CD=0.00025<=cut, DE=0.00106<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -702,14 +646,8 @@ Processing Frame 13 (index 13)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=186.7px × 0.3 = 56.0px)
-    Threshold used: 56.0px
-    Gate-2 (center dist vs threshold 56.0px): prev-next=1.6px, curr-prev=0.7px, curr-next=0.9px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00056, sigma=0.00020 (raw=0.00009), cv=1.358, k=3.0, cutoff=0.00115, tol=1.358
-    [Hampel diag] BC=0.00025<=cut, CD=0.00106<=cut, DE=0.00153>cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -760,8 +698,6 @@ Processing Frame 14 (index 14)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00056, sigma=0.00027 (raw=0.00027), cv=1.497, k=3.0, cutoff=0.00136, tol=1.440
-    [Hampel diag] BC=0.00106<=cut, CD=0.00153>cut, DE=0.00833>cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -812,8 +748,6 @@ Processing Frame 15 (index 15)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00079, sigma=0.00060 (raw=0.00060), cv=1.478, k=3.0, cutoff=0.00260, tol=1.440
-    [Hampel diag] BC=0.00153<=cut, CD=0.00833>cut, DE=0.01213>cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -864,9 +798,6 @@ Processing Frame 16 (index 16)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00129, sigma=0.00094 (raw=0.00094), cv=1.372, k=3.0, cutoff=0.00413, tol=1.372
-    [Hampel diag] BC=0.00833>cut, CD=0.01213>cut, DE=0.01469>cut
-    [Hampel diag] single-spike branch: sym_ok=True (|BC-CD|=0.00380 vs tol*big=0.01664), flyback_ok=False (BD=0.02044 vs flyback_ratio*big=0.01386)
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -917,8 +848,6 @@ Processing Frame 17 (index 17)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00493, sigma=0.00539 (raw=0.00539), cv=1.017, k=3.0, cutoff=0.02109, tol=1.017
-    [Hampel diag] BC=0.01213<=cut, CD=0.01469<=cut, DE=0.01520<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -969,8 +898,6 @@ Processing Frame 18 (index 18)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.01023, sigma=0.00430 (raw=0.00430), cv=0.532, k=3.0, cutoff=0.02314, tol=0.532
-    [Hampel diag] BC=0.01469<=cut, CD=0.01520<=cut, DE=0.02143<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -1021,8 +948,6 @@ Processing Frame 19 (index 19)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.01023, sigma=0.00442 (raw=0.00442), cv=0.320, k=3.0, cutoff=0.02349, tol=0.351
-    [Hampel diag] BC=0.01520<=cut, CD=0.02143<=cut, DE=0.01414<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -1073,8 +998,6 @@ Processing Frame 20 (index 20)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.01433, sigma=0.00503 (raw=0.00090), cv=0.083, k=3.0, cutoff=0.02943, tol=0.351
-    [Hampel diag] BC=0.02143<=cut, CD=0.01414<=cut, DE=0.00616<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -1125,8 +1048,6 @@ Processing Frame 21 (index 21)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.01494, sigma=0.00525 (raw=0.00499), cv=0.469, k=3.0, cutoff=0.03068, tol=0.469
-    [Hampel diag] BC=0.01414<=cut, CD=0.00616<=cut, DE=0.01398<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -1177,8 +1098,6 @@ Processing Frame 22 (index 22)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.01467, sigma=0.00541 (raw=0.00541), cv=0.477, k=3.0, cutoff=0.03088, tol=0.477
-    [Hampel diag] BC=0.00616<=cut, CD=0.01398<=cut, DE=0.00357<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -1229,8 +1148,6 @@ Processing Frame 23 (index 23)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.01116, sigma=0.00591 (raw=0.00591), cv=0.476, k=3.0, cutoff=0.02889, tol=0.476
-    [Hampel diag] BC=0.01398<=cut, CD=0.00357<=cut, DE=0.00345<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -1301,8 +1218,6 @@ Processing Frame 24 (index 24)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.01007, sigma=0.00591 (raw=0.00591), cv=0.502, k=3.0, cutoff=0.02781, tol=0.502
-    [Hampel diag] BC=0.00357<=cut, CD=0.00345<=cut, DE=0.00817<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -1371,14 +1286,10 @@ Processing Frame 25 (index 25)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=207.0px × 0.3 = 62.1px)
-    Threshold used: 62.1px
-    Gate-2 (center dist vs threshold 62.1px): prev-next=13.0px, curr-prev=8.3px, curr-next=6.7px
+    Adaptive threshold calculation: adaptive (avg_diagonal=81.1px × 0.3 = 24.3px)
+    Threshold used: 24.3px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00644, sigma=0.00234 (raw=0.00234), cv=0.508, k=3.0, cutoff=0.01345, tol=0.508
-    [Hampel diag] BC=0.00345<=cut, CD=0.00817<=cut, DE=0.00342<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -1443,14 +1354,10 @@ Processing Frame 26 (index 26)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=208.0px × 0.3 = 62.4px)
-    Threshold used: 62.4px
-    Gate-2 (center dist vs threshold 62.4px): prev-next=11.2px, curr-prev=17.0px, curr-next=8.3px
+    Adaptive threshold calculation: adaptive (avg_diagonal=80.4px × 0.3 = 24.1px)
+    Threshold used: 24.1px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00788, sigma=0.00648 (raw=0.00648), cv=0.582, k=3.0, cutoff=0.02731, tol=0.582
-    [Hampel diag] BC=0.00817<=cut, CD=0.00342<=cut, DE=0.00672<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -1501,8 +1408,6 @@ Processing Frame 27 (index 27)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00577, sigma=0.00335 (raw=0.00335), cv=0.394, k=3.0, cutoff=0.01582, tol=0.394
-    [Hampel diag] BC=0.00342<=cut, CD=0.00672<=cut, DE=0.01219<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -1553,8 +1458,6 @@ Processing Frame 28 (index 28)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00581, sigma=0.00352 (raw=0.00352), cv=0.488, k=3.0, cutoff=0.01639, tol=0.488
-    [Hampel diag] BC=0.00672<=cut, CD=0.01219<=cut, DE=0.00797<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -1603,14 +1506,8 @@ Processing Frame 29 (index 29)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=207.0px × 0.3 = 62.1px)
-    Threshold used: 62.1px
-    Gate-2 (center dist vs threshold 62.1px): prev-next=31.2px, curr-prev=15.7px, curr-next=18.5px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00745, sigma=0.00352 (raw=0.00352), cv=0.586, k=3.0, cutoff=0.01802, tol=0.586
-    [Hampel diag] BC=0.01219<=cut, CD=0.00797<=cut, DE=0.01076<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -1681,8 +1578,6 @@ Processing Frame 30 (index 30)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00827, sigma=0.00406 (raw=0.00406), cv=0.410, k=3.0, cutoff=0.02045, tol=0.410
-    [Hampel diag] BC=0.00797<=cut, CD=0.01076<=cut, DE=0.01759<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -1731,14 +1626,10 @@ Processing Frame 31 (index 31)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=207.5px × 0.3 = 62.3px)
-    Threshold used: 62.3px
-    Gate-2 (center dist vs threshold 62.3px): prev-next=51.4px, curr-prev=24.2px, curr-next=27.7px
+    Adaptive threshold calculation: adaptive (avg_diagonal=79.7px × 0.3 = 23.9px)
+    Threshold used: 23.9px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00820, sigma=0.00288 (raw=0.00126), cv=0.231, k=3.0, cutoff=0.01683, tol=0.351
-    [Hampel diag] BC=0.01076<=cut, CD=0.01759>cut, DE=0.00983<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -1787,14 +1678,8 @@ Processing Frame 32 (index 32)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=206.9px × 0.3 = 62.1px)
-    Threshold used: 62.1px
-    Gate-2 (center dist vs threshold 62.1px): prev-next=39.4px, curr-prev=27.5px, curr-next=14.4px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00936, sigma=0.00329 (raw=0.00313), cv=0.253, k=3.0, cutoff=0.01922, tol=0.351
-    [Hampel diag] BC=0.01759<=cut, CD=0.00983<=cut, DE=0.00842<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -1865,8 +1750,6 @@ Processing Frame 33 (index 33)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00936, sigma=0.00530 (raw=0.00530), cv=0.509, k=3.0, cutoff=0.02526, tol=0.509
-    [Hampel diag] BC=0.00983<=cut, CD=0.00842<=cut, DE=0.00618<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -1933,8 +1816,6 @@ Processing Frame 34 (index 34)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.01029, sigma=0.00575 (raw=0.00575), cv=0.502, k=3.0, cutoff=0.02755, tol=0.502
-    [Hampel diag] BC=0.00842<=cut, CD=0.00618<=cut, DE=0.00361<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -1985,8 +1866,6 @@ Processing Frame 35 (index 35)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00913, sigma=0.00560 (raw=0.00560), cv=0.572, k=3.0, cutoff=0.02593, tol=0.572
-    [Hampel diag] BC=0.00618<=cut, CD=0.00361<=cut, DE=0.00300<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -2037,8 +1916,6 @@ Processing Frame 36 (index 36)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00730, sigma=0.00271 (raw=0.00271), cv=0.455, k=3.0, cutoff=0.01542, tol=0.455
-    [Hampel diag] BC=0.00361<=cut, CD=0.00300<=cut, DE=0.00228<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -2087,14 +1964,8 @@ Processing Frame 37 (index 37)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=196.9px × 0.3 = 59.1px)
-    Threshold used: 59.1px
-    Gate-2 (center dist vs threshold 59.1px): prev-next=7.6px, curr-prev=6.3px, curr-next=7.7px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00489, sigma=0.00299 (raw=0.00299), cv=0.473, k=3.0, cutoff=0.01387, tol=0.473
-    [Hampel diag] BC=0.00300<=cut, CD=0.00228<=cut, DE=0.00192<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -2144,17 +2015,13 @@ Processing Frame 37 (index 37)
     - Prev/Next masks similarity: IOU=0.1231, Area_sim=0.9912
     - Current vs Prev: IOU=0.0869, Area_sim=0.9800
     - Current vs Next: IOU=0.1037, Area_sim=0.9713
-    - Mask area is not need to be corrected
+    - Original mask area: 2198 pixels
+    - Interpolated mask area: 2144 pixels
   Elongation check: sqrt(λ2/λ1)=0.266 (threshold=0.60) → elongated
-  Axis check: curr=36.29°, stable=33.22°, deviation=3.07°, floor=1.40°
-  ⚠ Elongated-object axis outlier detected: replacing mask_before with hybrid (R_prev + t_curr) reprojection.
-    - Original mask area:    2198 pixels
-    - Replacement mask area: 2192 pixels
-  Projection area before: 2192 pixels, area after: 2162 pixels
-  IoU: 0.3028, Area similarity: 0.9863
+  Projection area before: 2144 pixels, area after: 2162 pixels
+  IoU: 0.1610, Area similarity: 0.9917
   Adaptive thresholds: confidence=0.992 → τ_area=0.602, τ_iou=0.000
-    (elongated mask replaced → iou_floor scaled by CRITICAL_AREA_SIM: 0.150 → 0.120)
-  ✓ accepted (area_sim 0.986 >= 0.602 AND iou 0.303 >= 0.000)
+  ✓ accepted (area_sim 0.992 >= 0.602 AND iou 0.161 >= 0.000)
   ✓ Candidate #1 passed Step 4. Stopping at first pass (排序更靠前即更优).
   -> Final accepted: step3/E E:Z180.
 ==================================================
@@ -2165,8 +2032,6 @@ Processing Frame 38 (index 38)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00489, sigma=0.00236 (raw=0.00236), cv=1.161, k=3.0, cutoff=0.01197, tol=1.161
-    [Hampel diag] BC=0.00228<=cut, CD=0.00192<=cut, DE=0.00214<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -2217,8 +2082,6 @@ Processing Frame 39 (index 39)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00264, sigma=0.00099 (raw=0.00099), cv=0.399, k=3.0, cutoff=0.00560, tol=0.399
-    [Hampel diag] BC=0.00192<=cut, CD=0.00214<=cut, DE=0.03855>cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -2267,14 +2130,8 @@ Processing Frame 40 (index 40)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=189.9px × 0.3 = 57.0px)
-    Threshold used: 57.0px
-    Gate-2 (center dist vs threshold 57.0px): prev-next=35.1px, curr-prev=2.0px, curr-next=36.6px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00210, sigma=0.00080 (raw=0.00080), cv=0.379, k=3.0, cutoff=0.00449, tol=0.379
-    [Hampel diag] BC=0.00214<=cut, CD=0.03855>cut, DE=0.00097<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -2323,14 +2180,8 @@ Processing Frame 41 (index 41)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=190.3px × 0.3 = 57.1px)
-    Threshold used: 57.1px
-    Gate-2 (center dist vs threshold 57.1px): prev-next=36.8px, curr-prev=36.8px, curr-next=1.8px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00221, sigma=0.00078 (raw=0.00018), cv=0.080, k=3.0, cutoff=0.00454, tol=0.351
-    [Hampel diag] BC=0.03855>cut, CD=0.00097<=cut, DE=0.00087<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -2393,6 +2244,7 @@ Processing Frame 41 (index 41)
   ✓ accepted (area_sim 0.968 >= 0.633 AND iou 0.150 >= 0.000)
   ✓ Candidate #1 passed Step 4. Stopping at first pass (排序更靠前即更优).
   -> Final accepted: step3/D D:Y+90.
+  [Step 4 adapt] warm-up complete: iou_p25=0.132, area_p25=0.976 → iou_floor=0.150, tau_area_base=0.976
 ==================================================
 Processing Frame 42 (index 42)
 ==================================================
@@ -2401,8 +2253,6 @@ Processing Frame 42 (index 42)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00203, sigma=0.00121 (raw=0.00121), cv=1.488, k=3.0, cutoff=0.00565, tol=1.440
-    [Hampel diag] BC=0.00097<=cut, CD=0.00087<=cut, DE=0.00238<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -2457,8 +2307,8 @@ Processing Frame 42 (index 42)
   Axis check: curr=168.61°, stable=165.62°, deviation=2.99°, floor=29.40°
   Projection area before: 2229 pixels, area after: 2125 pixels
   IoU: 0.0656, Area similarity: 0.9533
-  Adaptive thresholds: confidence=0.959 → τ_area=0.608, τ_iou=0.000
-  ✓ accepted (area_sim 0.953 >= 0.608 AND iou 0.066 >= 0.000)
+  Adaptive thresholds: confidence=0.959 → τ_area=0.784, τ_iou=0.000
+  ✓ accepted (area_sim 0.953 >= 0.784 AND iou 0.066 >= 0.000)
   ✓ Candidate #1 passed Step 4. Stopping at first pass (排序更靠前即更优).
   -> Final accepted: step3/D D:Y+90.
 ==================================================
@@ -2469,8 +2319,6 @@ Processing Frame 43 (index 43)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00156, sigma=0.00121 (raw=0.00121), cv=1.535, k=3.0, cutoff=0.00519, tol=1.440
-    [Hampel diag] BC=0.00087<=cut, CD=0.00238<=cut, DE=0.00051<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -2525,8 +2373,8 @@ Processing Frame 43 (index 43)
   Axis check: curr=164.68°, stable=165.62°, deviation=0.94°, floor=3.07°
   Projection area before: 2260 pixels, area after: 2133 pixels
   IoU: 0.0655, Area similarity: 0.9438
-  Adaptive thresholds: confidence=0.959 → τ_area=0.608, τ_iou=0.000
-  ✓ accepted (area_sim 0.944 >= 0.608 AND iou 0.065 >= 0.000)
+  Adaptive thresholds: confidence=0.959 → τ_area=0.784, τ_iou=0.000
+  ✓ accepted (area_sim 0.944 >= 0.784 AND iou 0.065 >= 0.000)
   ✓ Candidate #1 passed Step 4. Stopping at first pass (排序更靠前即更优).
   -> Final accepted: step3/D D:Y+90.
 ==================================================
@@ -2537,8 +2385,6 @@ Processing Frame 44 (index 44)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.01949, sigma=0.02753 (raw=0.02753), cv=0.953, k=3.0, cutoff=0.10209, tol=0.953
-    [Hampel diag] BC=0.00238<=cut, CD=0.00051<=cut, DE=0.00051<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -2596,9 +2442,9 @@ Processing Frame 44 (index 44)
     - Replacement mask area: 2160 pixels
   Projection area before: 2160 pixels, area after: 2146 pixels
   IoU: 0.2970, Area similarity: 0.9935
-  Adaptive thresholds: confidence=0.979 → τ_area=0.604, τ_iou=0.000
+  Adaptive thresholds: confidence=0.979 → τ_area=0.780, τ_iou=0.000
     (elongated mask replaced → iou_floor scaled by CRITICAL_AREA_SIM: 0.150 → 0.120)
-  ✓ accepted (area_sim 0.994 >= 0.604 AND iou 0.297 >= 0.000)
+  ✓ accepted (area_sim 0.994 >= 0.780 AND iou 0.297 >= 0.000)
   ✓ Candidate #1 passed Step 4. Stopping at first pass (排序更靠前即更优).
   -> Final accepted: step3/D D:Y+90.
 ==================================================
@@ -2609,8 +2455,6 @@ Processing Frame 45 (index 45)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00092, sigma=0.00032 (raw=0.00030), cv=0.583, k=3.0, cutoff=0.00189, tol=0.583
-    [Hampel diag] BC=0.00051<=cut, CD=0.00051<=cut, DE=0.03801>cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -2665,8 +2509,8 @@ Processing Frame 45 (index 45)
   Axis check: curr=164.00°, stable=164.75°, deviation=0.75°, floor=29.61°
   Projection area before: 2244 pixels, area after: 2143 pixels
   IoU: 0.0594, Area similarity: 0.9550
-  Adaptive thresholds: confidence=0.973 → τ_area=0.605, τ_iou=0.000
-  ✓ accepted (area_sim 0.955 >= 0.605 AND iou 0.059 >= 0.000)
+  Adaptive thresholds: confidence=0.973 → τ_area=0.781, τ_iou=0.000
+  ✓ accepted (area_sim 0.955 >= 0.781 AND iou 0.059 >= 0.000)
   ✓ Candidate #1 passed Step 4. Stopping at first pass (排序更靠前即更优).
   -> Final accepted: step3/D D:Y+90.
 ==================================================
@@ -2675,14 +2519,8 @@ Processing Frame 46 (index 46)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=199.0px × 0.3 = 59.7px)
-    Threshold used: 59.7px
-    Gate-2 (center dist vs threshold 59.7px): prev-next=39.5px, curr-prev=11.8px, curr-next=35.7px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00143, sigma=0.00110 (raw=0.00110), cv=0.534, k=3.0, cutoff=0.00473, tol=0.534
-    [Hampel diag] BC=0.00051<=cut, CD=0.03801>cut, DE=0.00057<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -2740,9 +2578,9 @@ Processing Frame 46 (index 46)
     - Replacement mask area: 2161 pixels
   Projection area before: 2161 pixels, area after: 2182 pixels
   IoU: 0.2128, Area similarity: 0.9904
-  Adaptive thresholds: confidence=0.969 → τ_area=0.606, τ_iou=0.000
+  Adaptive thresholds: confidence=0.969 → τ_area=0.782, τ_iou=0.000
     (elongated mask replaced → iou_floor scaled by CRITICAL_AREA_SIM: 0.150 → 0.120)
-  ✓ accepted (area_sim 0.990 >= 0.606 AND iou 0.213 >= 0.000)
+  ✓ accepted (area_sim 0.990 >= 0.782 AND iou 0.213 >= 0.000)
   ✓ Candidate #1 passed Step 4. Stopping at first pass (排序更靠前即更优).
   -> Final accepted: step3/D D:Y+90.
 ==================================================
@@ -2753,8 +2591,6 @@ Processing Frame 47 (index 47)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00051, sigma=0.00018 (raw=0.00001), cv=0.777, k=3.0, cutoff=0.00106, tol=0.777
-    [Hampel diag] BC=0.03801>cut, CD=0.00057<=cut, DE=0.00200>cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -2904,8 +2740,8 @@ Processing Frame 49 (index 49)
   Axis check: only 2 valid neighbor masks (need ≥3), skip.
   Projection area before: 2215 pixels, area after: 2178 pixels
   IoU: 0.1124, Area similarity: 0.9833
-  Adaptive thresholds: confidence=0.982 → τ_area=0.604, τ_iou=0.000
-  ✓ accepted (area_sim 0.983 >= 0.604 AND iou 0.112 >= 0.000)
+  Adaptive thresholds: confidence=0.982 → τ_area=0.780, τ_iou=0.000
+  ✓ accepted (area_sim 0.983 >= 0.780 AND iou 0.112 >= 0.000)
   ✓ Candidate #1 passed Step 4. Stopping at first pass (排序更靠前即更优).
   -> Final accepted: step3/E E:Z180.
 
@@ -2917,7 +2753,7 @@ Object Pose Correction Log for obj 2
   Trigger: d_min(R_rel·J⁻¹) < d_0(R_rel)
   Step 2 = composite jump (A/B/C) ; Step 3 = single-axis jump (D/E)
   Step 2/3 tie-break: pick Step 2 only if d_min(s2) < α · d_min(s3), α=0.50
-  Step 4: warm-up 17 frames then iou_floor/tau_area_base adapt from observed (iou, area) Q25
+  Step 4: warm-up 8 frames then iou_floor/tau_area_base adapt from observed (iou, area) Q25
   Switches: step1=True, step2=True, step3=True, step4=True
 
 --- Sequence-level elongation: sqrt(λ2/λ1)=0.345 (threshold=0.60) → elongated
@@ -3005,10 +2841,6 @@ Processing Frame 2 (index 2)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=187.7px × 0.3 = 56.3px)
-    Threshold used: 56.3px
-    Gate-2 (center dist vs threshold 56.3px): prev-next=7.4px, curr-prev=6.7px, curr-next=1.9px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
   No 3D outlier detected.
@@ -3079,14 +2911,8 @@ Processing Frame 3 (index 3)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=188.6px × 0.3 = 56.6px)
-    Threshold used: 56.6px
-    Gate-2 (center dist vs threshold 56.6px): prev-next=2.8px, curr-prev=6.7px, curr-next=4.6px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00442, sigma=0.00233 (raw=0.00025), cv=0.681, k=3.0, cutoff=0.01140, tol=0.681
-    [Hampel diag] BC=0.00095<=cut, CD=0.00182<=cut, DE=0.00065<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -3155,14 +2981,8 @@ Processing Frame 4 (index 4)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=189.7px × 0.3 = 56.9px)
-    Threshold used: 56.9px
-    Gate-2 (center dist vs threshold 56.9px): prev-next=3.2px, curr-prev=1.7px, curr-next=1.7px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00277, sigma=0.00310 (raw=0.00310), cv=0.814, k=3.0, cutoff=0.01207, tol=0.777
-    [Hampel diag] BC=0.00182<=cut, CD=0.00065<=cut, DE=0.00442<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -3211,10 +3031,10 @@ Processing Frame 5 (index 5)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
+    Adaptive threshold calculation: adaptive (avg_diagonal=199.8px × 0.3 = 59.9px)
+    Threshold used: 59.9px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00138, sigma=0.00127 (raw=0.00127), cv=0.697, k=3.0, cutoff=0.00518, tol=0.697
-    [Hampel diag] BC=0.00065<=cut, CD=0.00442<=cut, DE=0.00513<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -3263,15 +3083,10 @@ Processing Frame 6 (index 6)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=190.6px × 0.3 = 57.2px)
-    Threshold used: 57.2px
-    Gate-2 (center dist vs threshold 57.2px): prev-next=3.3px, curr-prev=2.5px, curr-next=2.9px
+    Adaptive threshold calculation: adaptive (avg_diagonal=200.0px × 0.3 = 60.0px)
+    Threshold used: 60.0px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00080, sigma=0.00042 (raw=0.00031), cv=0.515, k=3.0, cutoff=0.00206, tol=0.527
-    [Hampel diag] BC=0.00442>cut, CD=0.00513>cut, DE=0.00275>cut
-    [Hampel diag] single-spike branch: sym_ok=True (|BC-CD|=0.00071 vs tol*big=0.00270), flyback_ok=True (BD=0.00180 vs flyback_ratio*big=0.00444)
   ✓ Round 2: Position outlier detected (3D Hampel).
     Original position: [-0.025881832465529442, 0.04331934452056885, 0.8653512597084045]
     Corrected position: [-0.025968344882130623, 0.043829379603266716, 0.8606784343719482]
@@ -3322,14 +3137,8 @@ Processing Frame 7 (index 7)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=189.5px × 0.3 = 56.9px)
-    Threshold used: 56.9px
-    Gate-2 (center dist vs threshold 56.9px): prev-next=4.6px, curr-prev=1.8px, curr-next=4.0px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00090, sigma=0.00048 (raw=0.00019), cv=0.417, k=3.0, cutoff=0.00233, tol=0.527
-    [Hampel diag] BC=0.00090<=cut, CD=0.00275>cut, DE=0.00052<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -3380,8 +3189,6 @@ Processing Frame 8 (index 8)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00090, sigma=0.00047 (raw=0.00010), cv=0.158, k=3.0, cutoff=0.00232, tol=0.527
-    [Hampel diag] BC=0.00275>cut, CD=0.00052<=cut, DE=0.00091<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -3446,14 +3253,8 @@ Processing Frame 9 (index 9)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=188.4px × 0.3 = 56.5px)
-    Threshold used: 56.5px
-    Gate-2 (center dist vs threshold 56.5px): prev-next=2.1px, curr-prev=1.2px, curr-next=1.4px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00090, sigma=0.00047 (raw=0.00013), cv=0.627, k=3.0, cutoff=0.00232, tol=0.627
-    [Hampel diag] BC=0.00052<=cut, CD=0.00091<=cut, DE=0.00103<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -3504,8 +3305,6 @@ Processing Frame 10 (index 10)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00182, sigma=0.00144 (raw=0.00144), cv=0.599, k=3.0, cutoff=0.00613, tol=0.599
-    [Hampel diag] BC=0.00091<=cut, CD=0.00103<=cut, DE=0.00073<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -3556,8 +3355,6 @@ Processing Frame 11 (index 11)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00075, sigma=0.00040 (raw=0.00029), cv=0.762, k=3.0, cutoff=0.00194, tol=0.762
-    [Hampel diag] BC=0.00103<=cut, CD=0.00073<=cut, DE=0.00284>cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -3606,14 +3403,8 @@ Processing Frame 12 (index 12)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=188.2px × 0.3 = 56.4px)
-    Threshold used: 56.4px
-    Gate-2 (center dist vs threshold 56.4px): prev-next=1.6px, curr-prev=0.9px, curr-next=2.2px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00072, sigma=0.00038 (raw=0.00029), cv=0.298, k=3.0, cutoff=0.00187, tol=0.527
-    [Hampel diag] BC=0.00073<=cut, CD=0.00284>cut, DE=0.00059<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -3662,14 +3453,8 @@ Processing Frame 13 (index 13)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=188.5px × 0.3 = 56.5px)
-    Threshold used: 56.5px
-    Gate-2 (center dist vs threshold 56.5px): prev-next=2.3px, curr-prev=2.3px, curr-next=0.9px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00097, sigma=0.00051 (raw=0.00022), cv=0.203, k=3.0, cutoff=0.00250, tol=0.527
-    [Hampel diag] BC=0.00284>cut, CD=0.00059<=cut, DE=0.00054<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -3718,14 +3503,8 @@ Processing Frame 14 (index 14)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=188.6px × 0.3 = 56.6px)
-    Threshold used: 56.6px
-    Gate-2 (center dist vs threshold 56.6px): prev-next=1.5px, curr-prev=1.1px, curr-next=1.3px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00178, sigma=0.00134 (raw=0.00134), cv=0.513, k=3.0, cutoff=0.00580, tol=0.527
-    [Hampel diag] BC=0.00059<=cut, CD=0.00054<=cut, DE=0.00128<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -3774,14 +3553,8 @@ Processing Frame 15 (index 15)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=189.2px × 0.3 = 56.7px)
-    Threshold used: 56.7px
-    Gate-2 (center dist vs threshold 56.7px): prev-next=1.7px, curr-prev=0.9px, curr-next=0.8px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00086, sigma=0.00045 (raw=0.00029), cv=0.706, k=3.0, cutoff=0.00221, tol=0.706
-    [Hampel diag] BC=0.00054<=cut, CD=0.00128<=cut, DE=0.00253>cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -3830,14 +3603,10 @@ Processing Frame 16 (index 16)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=189.0px × 0.3 = 56.7px)
-    Threshold used: 56.7px
-    Gate-2 (center dist vs threshold 56.7px): prev-next=4.5px, curr-prev=1.1px, curr-next=5.6px
+    Adaptive threshold calculation: adaptive (avg_diagonal=200.0px × 0.3 = 60.0px)
+    Threshold used: 60.0px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00163, sigma=0.00159 (raw=0.00159), cv=0.661, k=3.0, cutoff=0.00639, tol=0.661
-    [Hampel diag] BC=0.00128<=cut, CD=0.00253<=cut, DE=0.00098<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -3886,14 +3655,8 @@ Processing Frame 17 (index 17)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=187.5px × 0.3 = 56.2px)
-    Threshold used: 56.2px
-    Gate-2 (center dist vs threshold 56.2px): prev-next=3.2px, curr-prev=5.4px, curr-next=2.6px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00094, sigma=0.00055 (raw=0.00055), cv=1.096, k=3.0, cutoff=0.00259, tol=0.777
-    [Hampel diag] BC=0.00253<=cut, CD=0.00098<=cut, DE=0.00268>cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -3944,8 +3707,6 @@ Processing Frame 18 (index 18)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00191, sigma=0.00126 (raw=0.00126), cv=0.531, k=3.0, cutoff=0.00569, tol=0.531
-    [Hampel diag] BC=0.00098<=cut, CD=0.00268<=cut, DE=0.00622>cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -3994,14 +3755,8 @@ Processing Frame 19 (index 19)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=186.2px × 0.3 = 55.9px)
-    Threshold used: 55.9px
-    Gate-2 (center dist vs threshold 55.9px): prev-next=7.1px, curr-prev=3.0px, curr-next=9.5px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00133, sigma=0.00070 (raw=0.00029), cv=0.383, k=3.0, cutoff=0.00343, tol=0.527
-    [Hampel diag] BC=0.00268<=cut, CD=0.00622>cut, DE=0.00298<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -4052,8 +3807,6 @@ Processing Frame 20 (index 20)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00196, sigma=0.00103 (raw=0.00096), cv=0.384, k=3.0, cutoff=0.00506, tol=0.527
-    [Hampel diag] BC=0.00622>cut, CD=0.00298<=cut, DE=0.00137<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -4102,14 +3855,8 @@ Processing Frame 21 (index 21)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=187.0px × 0.3 = 56.1px)
-    Threshold used: 56.1px
-    Gate-2 (center dist vs threshold 56.1px): prev-next=8.2px, curr-prev=6.0px, curr-next=3.7px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00266, sigma=0.00140 (raw=0.00126), cv=0.611, k=3.0, cutoff=0.00687, tol=0.611
-    [Hampel diag] BC=0.00298<=cut, CD=0.00137<=cut, DE=0.00139<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -4160,8 +3907,6 @@ Processing Frame 22 (index 22)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00283, sigma=0.00149 (raw=0.00120), cv=0.540, k=3.0, cutoff=0.00730, tol=0.540
-    [Hampel diag] BC=0.00137<=cut, CD=0.00139<=cut, DE=0.00264<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -4210,14 +3955,8 @@ Processing Frame 23 (index 23)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=186.0px × 0.3 = 55.8px)
-    Threshold used: 55.8px
-    Gate-2 (center dist vs threshold 55.8px): prev-next=2.9px, curr-prev=3.9px, curr-next=4.2px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00342, sigma=0.00184 (raw=0.00184), cv=0.486, k=3.0, cutoff=0.00892, tol=0.527
-    [Hampel diag] BC=0.00139<=cut, CD=0.00264<=cut, DE=0.00136<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -4288,8 +4027,6 @@ Processing Frame 24 (index 24)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00138, sigma=0.00073 (raw=0.00022), cv=0.435, k=3.0, cutoff=0.00356, tol=0.527
-    [Hampel diag] BC=0.00264<=cut, CD=0.00136<=cut, DE=0.00385>cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -4340,8 +4077,6 @@ Processing Frame 25 (index 25)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00165, sigma=0.00087 (raw=0.00040), cv=0.283, k=3.0, cutoff=0.00425, tol=0.527
-    [Hampel diag] BC=0.00136<=cut, CD=0.00385<=cut, DE=0.00109<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -4390,14 +4125,8 @@ Processing Frame 26 (index 26)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=185.7px × 0.3 = 55.7px)
-    Threshold used: 55.7px
-    Gate-2 (center dist vs threshold 55.7px): prev-next=4.4px, curr-prev=4.9px, curr-next=1.0px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00186, sigma=0.00098 (raw=0.00072), cv=0.295, k=3.0, cutoff=0.00479, tol=0.527
-    [Hampel diag] BC=0.00385<=cut, CD=0.00109<=cut, DE=0.00191<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -4448,8 +4177,6 @@ Processing Frame 27 (index 27)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00200, sigma=0.00129 (raw=0.00129), cv=0.526, k=3.0, cutoff=0.00586, tol=0.527
-    [Hampel diag] BC=0.00109<=cut, CD=0.00191<=cut, DE=0.00233<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -4498,14 +4225,8 @@ Processing Frame 28 (index 28)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=183.0px × 0.3 = 54.9px)
-    Threshold used: 54.9px
-    Gate-2 (center dist vs threshold 54.9px): prev-next=4.4px, curr-prev=2.3px, curr-next=4.7px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00159, sigma=0.00084 (raw=0.00054), cv=0.533, k=3.0, cutoff=0.00411, tol=0.533
-    [Hampel diag] BC=0.00191<=cut, CD=0.00233<=cut, DE=0.00091<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -4556,8 +4277,6 @@ Processing Frame 29 (index 29)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00288, sigma=0.00205 (raw=0.00205), cv=0.513, k=3.0, cutoff=0.00902, tol=0.527
-    [Hampel diag] BC=0.00233<=cut, CD=0.00091<=cut, DE=0.00183<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -4608,8 +4327,6 @@ Processing Frame 30 (index 30)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00212, sigma=0.00112 (raw=0.00091), cv=0.397, k=3.0, cutoff=0.00546, tol=0.527
-    [Hampel diag] BC=0.00091<=cut, CD=0.00183<=cut, DE=0.00487<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -4674,14 +4391,8 @@ Processing Frame 31 (index 31)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=181.1px × 0.3 = 54.3px)
-    Threshold used: 54.3px
-    Gate-2 (center dist vs threshold 54.3px): prev-next=10.8px, curr-prev=6.4px, curr-next=15.3px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00212, sigma=0.00112 (raw=0.00105), cv=0.523, k=3.0, cutoff=0.00546, tol=0.527
-    [Hampel diag] BC=0.00183<=cut, CD=0.00487<=cut, DE=0.00353<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -4752,8 +4463,6 @@ Processing Frame 32 (index 32)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00152, sigma=0.00080 (raw=0.00068), cv=0.349, k=3.0, cutoff=0.00392, tol=0.527
-    [Hampel diag] BC=0.00487>cut, CD=0.00353<=cut, DE=0.00431>cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -4822,14 +4531,10 @@ Processing Frame 33 (index 33)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=188.1px × 0.3 = 56.4px)
-    Threshold used: 56.4px
-    Gate-2 (center dist vs threshold 56.4px): prev-next=5.4px, curr-prev=8.1px, curr-next=6.2px
+    Adaptive threshold calculation: adaptive (avg_diagonal=199.9px × 0.3 = 60.0px)
+    Threshold used: 60.0px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00189, sigma=0.00100 (raw=0.00078), cv=0.622, k=3.0, cutoff=0.00489, tol=0.622
-    [Hampel diag] BC=0.00353<=cut, CD=0.00431<=cut, DE=0.00122<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -4880,8 +4585,6 @@ Processing Frame 34 (index 34)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00268, sigma=0.00164 (raw=0.00164), cv=0.489, k=3.0, cutoff=0.00761, tol=0.527
-    [Hampel diag] BC=0.00431<=cut, CD=0.00122<=cut, DE=0.00196<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -4930,14 +4633,8 @@ Processing Frame 35 (index 35)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=184.8px × 0.3 = 55.4px)
-    Threshold used: 55.4px
-    Gate-2 (center dist vs threshold 55.4px): prev-next=2.2px, curr-prev=1.6px, curr-next=3.7px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00392, sigma=0.00206 (raw=0.00099), cv=0.281, k=3.0, cutoff=0.01011, tol=0.527
-    [Hampel diag] BC=0.00122<=cut, CD=0.00196<=cut, DE=0.00131<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -4986,14 +4683,8 @@ Processing Frame 36 (index 36)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=185.3px × 0.3 = 55.6px)
-    Threshold used: 55.6px
-    Gate-2 (center dist vs threshold 55.6px): prev-next=2.1px, curr-prev=2.6px, curr-next=1.0px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00242, sigma=0.00171 (raw=0.00171), cv=0.524, k=3.0, cutoff=0.00755, tol=0.527
-    [Hampel diag] BC=0.00196<=cut, CD=0.00131<=cut, DE=0.00210<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -5056,6 +4747,7 @@ Processing Frame 36 (index 36)
   ✓ accepted (area_sim 0.993 >= 0.601 AND iou 0.437 >= 0.000)
   ✓ Candidate #1 passed Step 4. Stopping at first pass (排序更靠前即更优).
   -> Final accepted: step3/E E:Z180.
+  [Step 4 adapt] warm-up complete: iou_p25=0.281, area_p25=0.979 → iou_floor=0.281, tau_area_base=0.979
 ==================================================
 Processing Frame 37 (index 37)
 ==================================================
@@ -5064,8 +4756,6 @@ Processing Frame 37 (index 37)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00215, sigma=0.00113 (raw=0.00083), cv=0.466, k=3.0, cutoff=0.00554, tol=0.527
-    [Hampel diag] BC=0.00131<=cut, CD=0.00210<=cut, DE=0.00131<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -5120,8 +4810,8 @@ Processing Frame 37 (index 37)
   Axis check: curr=27.18°, stable=27.13°, deviation=0.05°, floor=0.30°
   Projection area before: 1947 pixels, area after: 1944 pixels
   IoU: 0.3053, Area similarity: 0.9985
-  Adaptive thresholds: confidence=0.990 → τ_area=0.602, τ_iou=0.000
-  ✓ accepted (area_sim 0.998 >= 0.602 AND iou 0.305 >= 0.000)
+  Adaptive thresholds: confidence=0.990 → τ_area=0.781, τ_iou=0.036
+  ✓ accepted (area_sim 0.998 >= 0.781 AND iou 0.305 >= 0.036)
   ✓ Candidate #1 passed Step 4. Stopping at first pass (排序更靠前即更优).
   -> Final accepted: step3/E E:Z180.
 ==================================================
@@ -5132,8 +4822,6 @@ Processing Frame 38 (index 38)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00126, sigma=0.00066 (raw=0.00040), cv=0.327, k=3.0, cutoff=0.00326, tol=0.527
-    [Hampel diag] BC=0.00210<=cut, CD=0.00131<=cut, DE=0.00233<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -5184,8 +4872,6 @@ Processing Frame 39 (index 39)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00203, sigma=0.00107 (raw=0.00058), cv=0.554, k=3.0, cutoff=0.00524, tol=0.554
-    [Hampel diag] BC=0.00131<=cut, CD=0.00233<=cut, DE=0.00076<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -5234,14 +4920,8 @@ Processing Frame 40 (index 40)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=185.8px × 0.3 = 55.7px)
-    Threshold used: 55.7px
-    Gate-2 (center dist vs threshold 55.7px): prev-next=7.0px, curr-prev=6.0px, curr-next=4.1px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00170, sigma=0.00090 (raw=0.00059), cv=0.450, k=3.0, cutoff=0.00439, tol=0.527
-    [Hampel diag] BC=0.00233<=cut, CD=0.00076<=cut, DE=0.00505>cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -5290,14 +4970,8 @@ Processing Frame 41 (index 41)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=186.6px × 0.3 = 56.0px)
-    Threshold used: 56.0px
-    Gate-2 (center dist vs threshold 56.0px): prev-next=11.5px, curr-prev=4.2px, curr-next=13.0px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00221, sigma=0.00117 (raw=0.00030), cv=0.222, k=3.0, cutoff=0.00571, tol=0.527
-    [Hampel diag] BC=0.00076<=cut, CD=0.00505<=cut, DE=0.00360<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -5355,9 +5029,9 @@ Processing Frame 41 (index 41)
     - Replacement mask area: 1907 pixels
   Projection area before: 1907 pixels, area after: 1954 pixels
   IoU: 0.3160, Area similarity: 0.9759
-  Adaptive thresholds: confidence=0.976 → τ_area=0.605, τ_iou=0.000
-    (elongated mask replaced → iou_floor scaled by CRITICAL_AREA_SIM: 0.150 → 0.120)
-  ✓ accepted (area_sim 0.976 >= 0.605 AND iou 0.316 >= 0.000)
+  Adaptive thresholds: confidence=0.976 → τ_area=0.784, τ_iou=0.000
+    (elongated mask replaced → iou_floor scaled by CRITICAL_AREA_SIM: 0.281 → 0.225)
+  ✓ accepted (area_sim 0.976 >= 0.784 AND iou 0.316 >= 0.000)
   ✓ Candidate #1 passed Step 4. Stopping at first pass (排序更靠前即更优).
   -> Final accepted: step3/E E:Z180.
 ==================================================
@@ -5366,11 +5040,10 @@ Processing Frame 42 (index 42)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
+    Adaptive threshold calculation: adaptive (avg_diagonal=200.2px × 0.3 = 60.1px)
+    Threshold used: 60.1px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00106, sigma=0.00056 (raw=0.00040), cv=0.483, k=3.0, cutoff=0.00274, tol=0.527
-    [Hampel diag] BC=0.00505>cut, CD=0.00360>cut, DE=0.00250<=cut
-    [Hampel diag] single-spike branch: sym_ok=True (|BC-CD|=0.00145 vs tol*big=0.00266), flyback_ok=True (BD=0.00159 vs flyback_ratio*big=0.00437)
   ✓ Round 2: Position outlier detected (3D Hampel).
     Original position: [-0.024700896814465523, 0.0401349700987339, 0.8609570860862732]
     Corrected position: [-0.026949452236294746, 0.04285763390362263, 0.863429069519043]
@@ -5421,14 +5094,10 @@ Processing Frame 43 (index 43)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=185.2px × 0.3 = 55.6px)
-    Threshold used: 55.6px
-    Gate-2 (center dist vs threshold 55.6px): prev-next=7.8px, curr-prev=6.5px, curr-next=3.5px
+    Adaptive threshold calculation: adaptive (avg_diagonal=199.1px × 0.3 = 59.7px)
+    Threshold used: 59.7px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00156, sigma=0.00116 (raw=0.00116), cv=0.690, k=3.0, cutoff=0.00505, tol=0.690
-    [Hampel diag] BC=0.00080<=cut, CD=0.00250<=cut, DE=0.00081<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -5486,9 +5155,9 @@ Processing Frame 43 (index 43)
     - Replacement mask area: 1988 pixels
   Projection area before: 1988 pixels, area after: 1873 pixels
   IoU: 0.1413, Area similarity: 0.9422
-  Adaptive thresholds: confidence=0.884 → τ_area=0.623, τ_iou=0.000
-    (elongated mask replaced → iou_floor scaled by CRITICAL_AREA_SIM: 0.150 → 0.120)
-  ✓ accepted (area_sim 0.942 >= 0.623 AND iou 0.141 >= 0.000)
+  Adaptive thresholds: confidence=0.884 → τ_area=0.803, τ_iou=0.033
+    (elongated mask replaced → iou_floor scaled by CRITICAL_AREA_SIM: 0.281 → 0.225)
+  ✓ accepted (area_sim 0.942 >= 0.803 AND iou 0.141 >= 0.033)
   ✓ Candidate #1 passed Step 4. Stopping at first pass (排序更靠前即更优).
   -> Final accepted: step3/E E:Z180.
 ==================================================
@@ -5497,14 +5166,8 @@ Processing Frame 44 (index 44)
 
 --- Step 1: Position Outlier Detection (Two Rounds) ---
   Round 1: 2D mask center detection
-    Gate-1 triggered: area_deviation=False, axis_outlier=True
-    Adaptive threshold calculation: adaptive (avg_diagonal=180.9px × 0.3 = 54.3px)
-    Threshold used: 54.3px
-    Gate-2 (center dist vs threshold 54.3px): prev-next=4.5px, curr-prev=6.3px, curr-next=6.7px
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00080, sigma=0.00042 (raw=0.00003), cv=0.354, k=3.0, cutoff=0.00205, tol=0.527
-    [Hampel diag] BC=0.00250>cut, CD=0.00081<=cut, DE=0.00414>cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -5562,9 +5225,9 @@ Processing Frame 44 (index 44)
     - Replacement mask area: 1873 pixels
   Projection area before: 1873 pixels, area after: 1919 pixels
   IoU: 0.2119, Area similarity: 0.9760
-  Adaptive thresholds: confidence=0.946 → τ_area=0.611, τ_iou=0.000
-    (elongated mask replaced → iou_floor scaled by CRITICAL_AREA_SIM: 0.150 → 0.120)
-  ✓ accepted (area_sim 0.976 >= 0.611 AND iou 0.212 >= 0.000)
+  Adaptive thresholds: confidence=0.946 → τ_area=0.790, τ_iou=0.002
+    (elongated mask replaced → iou_floor scaled by CRITICAL_AREA_SIM: 0.281 → 0.225)
+  ✓ accepted (area_sim 0.976 >= 0.790 AND iou 0.212 >= 0.002)
   ✓ Candidate #1 passed Step 4. Stopping at first pass (排序更靠前即更优).
   -> Final accepted: step3/E E:Z180.
 ==================================================
@@ -5575,8 +5238,6 @@ Processing Frame 45 (index 45)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00165, sigma=0.00126 (raw=0.00126), cv=0.541, k=3.0, cutoff=0.00543, tol=0.541
-    [Hampel diag] BC=0.00081<=cut, CD=0.00414<=cut, DE=0.00159<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -5627,8 +5288,6 @@ Processing Frame 46 (index 46)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00166, sigma=0.00126 (raw=0.00126), cv=1.443, k=3.0, cutoff=0.00544, tol=0.777
-    [Hampel diag] BC=0.00414<=cut, CD=0.00159<=cut, DE=0.00279<=cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -5679,8 +5338,6 @@ Processing Frame 47 (index 47)
   Round 1: 2D mask center detection
   No 2D outlier detected (mask center stable or criteria not met).
   Round 2: 3D Hampel position detection
-    [Hampel diag] mu=0.00250, sigma=0.00244 (raw=0.00244), cv=0.547, k=3.0, cutoff=0.00981, tol=0.547
-    [Hampel diag] BC=0.00159<=cut, CD=0.00279<=cut, DE=0.02842>cut
   No 3D outlier detected.
 
 --- Step 2: Composite-jump (A/B/C) Geodesic NN ---
@@ -5830,7 +5487,7 @@ Processing Frame 49 (index 49)
   Axis check: only 2 valid neighbor masks (need ≥3), skip.
   Projection area before: 1975 pixels, area after: 1979 pixels
   IoU: 0.1454, Area similarity: 0.9980
-  Adaptive thresholds: confidence=0.945 → τ_area=0.611, τ_iou=0.000
-  ✓ accepted (area_sim 0.998 >= 0.611 AND iou 0.145 >= 0.000)
+  Adaptive thresholds: confidence=0.945 → τ_area=0.790, τ_iou=0.059
+  ✓ accepted (area_sim 0.998 >= 0.790 AND iou 0.145 >= 0.059)
   ✓ Candidate #1 passed Step 4. Stopping at first pass (排序更靠前即更优).
   -> Final accepted: step2/B B:X-90·Y180.

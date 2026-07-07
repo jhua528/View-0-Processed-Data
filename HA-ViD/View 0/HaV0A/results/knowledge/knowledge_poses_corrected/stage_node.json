@@ -31,15 +31,14 @@
     "\n[Hand-Object 2D Projection Contact]",
     "  hand_0:",
     "    obj_1:",
-    "      hand_0 and object obj_1: Detected 3 approach event(s), Detected 3 leave event(s), Static distance state 6 periods",
-    "      Distance range: 48.7px - 346.1px (avg 150.4px)",
+    "      hand_0 and object obj_1: Detected 3 approach event(s), Detected 2 leave event(s), Static distance state 6 periods",
+    "      Distance range: 48.7px - 346.1px (avg 150.3px)",
     "      Distance change threshold: 5 px",
     "      Approach events:",
-    "        - Frames 3->4->5: 346.1px -> 276.5px (decrease 69.7px)",
-    "        - Frames 4->5->6: 313.3px -> 99.6px (decrease 213.7px)",
+    "        - Frames 0->1->2: 341.4px -> 309.5px (decrease 31.9px)",
+    "        - Frames 4->5->6: 342.3px -> 99.6px (decrease 242.7px)",
     "        - Frames 7->8->9: 105.2px -> 48.7px (decrease 56.6px)",
     "      Leave events:",
-    "        - Frames 1->2->3: 335.5px -> 346.1px (increase 10.7px)",
     "        - Frames 9->10->11: 48.7px -> 146.4px (increase 97.8px)",
     "        - Frames 10->11->12: 72.6px -> 180.4px (increase 107.8px)",
     "      Static distance periods: 6",
@@ -59,12 +58,9 @@
     "        - Frames 13->14->15: approx 104.7px",
     "  hand_1:",
     "    obj_1:",
-    "      hand_1 and object obj_1: Detected 2 approach event(s), Static distance state 6 periods",
-    "      Distance range: 36.3px - 201.1px (avg 131.5px)",
+    "      hand_1 and object obj_1: Static distance state 6 periods",
+    "      Distance range: 36.3px - 201.1px (avg 131.1px)",
     "      Distance change threshold: 5 px",
-    "      Approach events:",
-    "        - Frames 1->2->3: 201.1px -> 117.1px (decrease 84.0px)",
-    "        - Frames 2->3->4: 130.6px -> 92.0px (decrease 38.6px)",
     "      Static distance periods: 6",
     "        - Frames 13->14->15: approx 189.6px",
     "        - Frames 14->15->16: approx 187.0px",
@@ -84,10 +80,12 @@
     "  Pose change: object mainly rotated (X-axis (roll) -178.93°, Y-axis (pitch) +38.06°, Z-axis (yaw) -177.22°)",
     "  Motion type: rotation-dominant",
     "  Local-frame translation: Translated 0.3522m (+X 0.2068m, +Y 0.1725m, -Z 0.2270m)",
-    "  Moving periods: 1",
-    "    - Frames 4 to 13",
-    "  Static periods: 2",
-    "    - Frames 0 to 3",
+    "  Moving periods: 2",
+    "    - Frames 2 to 3",
+    "    - Frames 5 to 13",
+    "  Static periods: 3",
+    "    - Frames 0 to 1",
+    "    - Frames 4 to 4",
     "    - Frames 14 to 20",
     "  Rotation periods: 1",
     "    - Frames 1 to 16",
@@ -100,12 +98,13 @@
     "\n[Object Interactions]",
     "  obj_1_to_obj_2:",
     "    Initial distance: 0.3090m, Final distance: 0.0769m",
-    "    Min distance: 0.0762m, Max distance: 0.3106m",
+    "    Min distance: 0.0762m, Max distance: 0.3103m",
     "    Interaction type: approaching",
     "    Contact detected: Yes",
     "    Contact periods: 1",
     "      - Frames 18 to 20",
-    "    Approach periods: 1",
+    "    Approach periods: 2",
+    "      - Frames 5 to 6",
     "      - Frames 12 to 13"
   ],
   "object_interactions": {
@@ -116,8 +115,8 @@
         "final_distance": 0.07686982303857803,
         "distance_change": -0.23212173581123352,
         "min_distance": 0.07619677484035492,
-        "max_distance": 0.3106459677219391,
-        "mean_distance": 0.17162764072418213
+        "max_distance": 0.3103160858154297,
+        "mean_distance": 0.17217987775802612
       },
       "contact_analysis": {
         "has_contact": true,
@@ -131,6 +130,10 @@
       },
       "approach_events": [
         [
+          5,
+          6
+        ],
+        [
           12,
           13
         ]
@@ -139,7 +142,7 @@
       "static_distance_events": [
         [
           0,
-          5
+          4
         ],
         [
           14,
@@ -173,11 +176,11 @@
   "thresholds_used": {
     "translation_threshold": 0.008297058753669262,
     "rotation_threshold": 9.234759308846904,
-    "velocity_threshold": 0.025744146108627318,
-    "relative_position_threshold": 0.04290691018104553,
+    "velocity_threshold": 0.025826981663703917,
+    "relative_position_threshold": 0.04304496943950653,
     "contact_tolerance": 0.00536948172426805,
     "distance_contact_threshold": 0.08156625656462296,
-    "describe_trans_threshold": 0.0013354888558387756,
+    "describe_trans_threshold": 0.0013646717369556428,
     "describe_rot_threshold": 5.085696403913433,
     "static_trans_threshold": 0.008297058753669262,
     "static_rot_threshold": 9.234759308846904,

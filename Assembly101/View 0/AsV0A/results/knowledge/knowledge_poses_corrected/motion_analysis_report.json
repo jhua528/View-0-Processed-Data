@@ -9,16 +9,16 @@
       "enable_adaptive_thresholds": true,
       "thresholds_used": {
         "translation_threshold": 0.02404949441552162,
-        "rotation_threshold": 40.49555709927055,
+        "rotation_threshold": 14.098938666285907,
         "velocity_threshold": 0.015451662987470626,
         "relative_position_threshold": 0.025752771645784378,
         "contact_tolerance": 0.002609185415850652,
         "distance_contact_threshold": 0.054011750507699026,
         "describe_trans_threshold": 0.001039968729019165,
-        "describe_rot_threshold": 5.753415083772385,
+        "describe_rot_threshold": 6.247053459141597,
         "static_trans_threshold": 0.02404949441552162,
-        "static_rot_threshold": 40.49555709927055,
-        "dominant_rot_threshold": 64.69536966104423,
+        "static_rot_threshold": 14.098938666285907,
+        "dominant_rot_threshold": 68.50921837774911,
         "min_event_length": 2,
         "axis_static_threshold": 5.974715063661725,
         "axis_similarity_threshold": 2.949356150726377
@@ -47,30 +47,14 @@
       ],
       "rotation_events": [
         [
-          4,
-          9
-        ],
-        [
-          11,
-          12
-        ],
-        [
-          16,
+          3,
           17
         ]
       ],
       "non_rotation_events": [
         [
           0,
-          3
-        ],
-        [
-          10,
-          10
-        ],
-        [
-          13,
-          15
+          2
         ]
       ],
       "pose_change_analysis": {
@@ -140,17 +124,25 @@
       ],
       "rotation_events": [
         [
+          8,
+          9
+        ],
+        [
           11,
-          12
+          15
         ]
       ],
       "non_rotation_events": [
         [
           0,
+          7
+        ],
+        [
+          10,
           10
         ],
         [
-          13,
+          16,
           17
         ]
       ],

@@ -1,9 +1,9 @@
 TASK SEQUENCE:
 --------------------------------------------------------------------------------
 
-1. Approach Manipulated Object [Frames 0-3]
-2. Grasp Manipulated Object [Frames 3-4]
-3. Move Manipulated Object [Frames 4-13] (with rotation: Frames 1-16)
+1. Approach Manipulated Object [Frames 0-1]
+2. Grasp Manipulated Object [Frames 1-2]
+3. Move Manipulated Object [Frames 2-13] (with rotation: Frames 1-16)
 4. Place Manipulated Object onto Target Object (objects in contact) [Frames 14-20]
 
 FINAL STATE:

@@ -9,19 +9,19 @@
       "enable_adaptive_thresholds": true,
       "thresholds_used": {
         "translation_threshold": 0.005280266050249338,
-        "rotation_threshold": 3.104758011899786,
-        "velocity_threshold": 0.020936378091573716,
-        "relative_position_threshold": 0.03489396348595619,
+        "rotation_threshold": 4.670512194466768,
+        "velocity_threshold": 0.020951266586780547,
+        "relative_position_threshold": 0.03491877764463425,
         "contact_tolerance": 0.004376370134034617,
         "distance_contact_threshold": 0.032614426361599426,
         "describe_trans_threshold": 0.0010957348346710206,
-        "describe_rot_threshold": 1.3375275548038932,
+        "describe_rot_threshold": 1.350867216029,
         "static_trans_threshold": 0.005280266050249338,
-        "static_rot_threshold": 3.104758011899786,
-        "dominant_rot_threshold": 3.0536086519171732,
+        "static_rot_threshold": 4.670512194466768,
+        "dominant_rot_threshold": 3.9565344053200864,
         "min_event_length": 2,
-        "axis_static_threshold": 0.5243270693438407,
-        "axis_similarity_threshold": 0.38835882389377685
+        "axis_static_threshold": 0.547329103766354,
+        "axis_similarity_threshold": 0.3967250443566285
       }
     },
     "has_hand_data": true,
@@ -49,6 +49,10 @@
         [
           9,
           23
+        ],
+        [
+          39,
+          41
         ]
       ],
       "non_rotation_events": [
@@ -58,12 +62,16 @@
         ],
         [
           24,
+          38
+        ],
+        [
+          42,
           45
         ]
       ],
       "pose_change_analysis": {
         "motion_type": "rotation-dominant",
-        "summary": "object mainly rotated (X-axis (roll) -77.05°, Y-axis (pitch) +10.16°, Z-axis (yaw) -173.78°)",
+        "summary": "object mainly rotated (X-axis (roll) -79.58°, Y-axis (pitch) -12.74°, Z-axis (yaw) -86.10°)",
         "translation": {
           "vector_xyz": [
             -0.16278041899204254,
@@ -93,16 +101,16 @@
           }
         },
         "rotation": {
-          "total_angle_deg": 168.8299466023317,
+          "total_angle_deg": 118.73527213566074,
           "euler_angles_xyz_deg": [
-            -77.05056489478095,
-            10.156362662519744,
-            -173.78088554322795
+            -79.5843328504239,
+            -12.743078831935124,
+            -86.10273071501474
           ],
-          "roll_x_deg": -77.05056489478095,
-          "pitch_y_deg": 10.156362662519744,
-          "yaw_z_deg": -173.78088554322795,
-          "description": "X-axis (roll) -77.05°, Y-axis (pitch) +10.16°, Z-axis (yaw) -173.78°"
+          "roll_x_deg": -79.5843328504239,
+          "pitch_y_deg": -12.743078831935124,
+          "yaw_z_deg": -86.10273071501474,
+          "description": "X-axis (roll) -79.58°, Y-axis (pitch) -12.74°, Z-axis (yaw) -86.10°"
         },
         "frame_count": 46,
         "initial_frame": 0,
@@ -117,19 +125,10 @@
           45
         ]
       ],
-      "rotation_events": [
-        [
-          21,
-          24
-        ]
-      ],
+      "rotation_events": [],
       "non_rotation_events": [
         [
           0,
-          20
-        ],
-        [
-          25,
           45
         ]
       ],
@@ -191,7 +190,7 @@
         "distance_change": -0.2727246880531311,
         "min_distance": 0.02823805622756481,
         "max_distance": 0.3062393367290497,
-        "mean_distance": 0.13957585394382477
+        "mean_distance": 0.139675110578537
       },
       "contact_analysis": {
         "has_contact": true,
@@ -240,11 +239,11 @@
       },
       "relative_orientation": {
         "euler_xyz_deg": [
-          -87.22664517312951,
-          12.900934063329542,
-          179.8981532280531
+          -77.08444263306421,
+          -2.7032992060648517,
+          -90.72150953745246
         ],
-        "description": "X-axis (roll) -87.23°, Y-axis (pitch) +12.90°, Z-axis (yaw) +179.90°"
+        "description": "X-axis (roll) -77.08°, Y-axis (pitch) -2.70°, Z-axis (yaw) -90.72°"
       },
       "frame_count": 46,
       "initial_frame": 0,
@@ -1509,10 +1508,10 @@
               109.1898193359375
             ],
             "obj_center_2d": [
-              108.75071314795059,
-              278.10386408395766
+              107.4716814426065,
+              276.7869521053668
             ],
-            "distance_pixels": 171.19560942092247,
+            "distance_pixels": 169.69136225581477,
             "interpolated": false
           },
           {
@@ -1522,10 +1521,10 @@
               90.65287780761719
             ],
             "obj_center_2d": [
-              108.38493835968075,
-              277.83403678898617
+              107.30589784614858,
+              276.8064123944938
             ],
-            "distance_pixels": 189.04461165577897,
+            "distance_pixels": 187.87825910271536,
             "interpolated": false
           },
           {
@@ -1535,10 +1534,10 @@
               71.85037231445312
             ],
             "obj_center_2d": [
-              108.14972736468917,
-              277.9126856220032
+              107.25767984351842,
+              276.8120724012276
             ],
-            "distance_pixels": 206.12873048877668,
+            "distance_pixels": 205.00764855372165,
             "interpolated": false
           },
           {
@@ -1574,10 +1573,10 @@
               86.62669372558594
             ],
             "obj_center_2d": [
-              107.35188584597927,
-              277.79666126400116
+              108.84217037891358,
+              277.98105215496344
             ],
-            "distance_pixels": 210.04249627281717,
+            "distance_pixels": 209.59781992346475,
             "interpolated": false
           },
           {
@@ -1587,10 +1586,10 @@
               90.49858093261719
             ],
             "obj_center_2d": [
-              108.50334001410374,
-              277.54833553534286
+              108.01503779929044,
+              277.6174032174897
             ],
-            "distance_pixels": 210.17188857621116,
+            "distance_pixels": 210.45640493445697,
             "interpolated": false
           },
           {
@@ -1612,7 +1611,7 @@
           "final_distance_pixels": 442.94359512073873,
           "min_distance_pixels": 134.87673747828396,
           "max_distance_pixels": 442.94359512073873,
-          "avg_distance_pixels": 223.11792474688033,
+          "avg_distance_pixels": 223.03201514591657,
           "distance_change_threshold_pixels": 5
         },
         "approach_events": [
@@ -1713,9 +1712,9 @@
               39
             ],
             "end_frame": 39,
-            "distance_change_pixels": 28.115574671279433,
+            "distance_change_pixels": 26.94922211821583,
             "from_distance": 160.92903698449953,
-            "to_distance": 189.04461165577897
+            "to_distance": 187.87825910271536
           },
           {
             "frame_range": [
@@ -1724,9 +1723,9 @@
               40
             ],
             "end_frame": 40,
-            "distance_change_pixels": 34.933121067854216,
-            "from_distance": 171.19560942092247,
-            "to_distance": 206.12873048877668
+            "distance_change_pixels": 35.316286297906885,
+            "from_distance": 169.69136225581477,
+            "to_distance": 205.00764855372165
           }
         ],
         "static_distance_events": [
@@ -1953,7 +1952,7 @@
               44
             ],
             "end_frame": 44,
-            "distance": 210.04249627281717
+            "distance": 209.59781992346475
           }
         ],
         "event_counts": {
@@ -3440,10 +3439,10 @@
               203.299072265625
             ],
             "obj_center_2d": [
-              108.75071314795059,
-              278.10386408395766
+              107.4716814426065,
+              276.7869521053668
             ],
-            "distance_pixels": 444.5779210130007,
+            "distance_pixels": 445.6197028305708,
             "interpolated": false
           },
           {
@@ -3453,10 +3452,10 @@
               204.45339965820312
             ],
             "obj_center_2d": [
-              108.38493835968075,
-              277.83403678898617
+              107.30589784614858,
+              276.8064123944938
             ],
-            "distance_pixels": 442.93598477937775,
+            "distance_pixels": 443.8314704992958,
             "interpolated": false
           },
           {
@@ -3466,10 +3465,10 @@
               204.50120544433594
             ],
             "obj_center_2d": [
-              108.14972736468917,
-              277.9126856220032
+              107.25767984351842,
+              276.8120724012276
             ],
-            "distance_pixels": 447.44009373561886,
+            "distance_pixels": 448.14116891098774,
             "interpolated": false
           },
           {
@@ -3505,10 +3504,10 @@
               211.08078002929688
             ],
             "obj_center_2d": [
-              107.35188584597927,
-              277.79666126400116
+              108.84217037891358,
+              277.98105215496344
             ],
-            "distance_pixels": 442.65548325161075,
+            "distance_pixels": 441.21020094359153,
             "interpolated": false
           },
           {
@@ -3518,10 +3517,10 @@
               213.9453887939453
             ],
             "obj_center_2d": [
-              108.50334001410374,
-              277.54833553534286
+              108.01503779929044,
+              277.6174032174897
             ],
-            "distance_pixels": 443.2731154410319,
+            "distance_pixels": 443.76627512478115,
             "interpolated": false
           },
           {
@@ -3543,7 +3542,7 @@
           "final_distance_pixels": 208.725758861365,
           "min_distance_pixels": 145.39435375698838,
           "max_distance_pixels": 453.96355940736015,
-          "avg_distance_pixels": 337.21082550741,
+          "avg_distance_pixels": 337.2474824658575,
           "distance_change_threshold_pixels": 5
         },
         "approach_events": [
@@ -3801,7 +3800,7 @@
               39
             ],
             "end_frame": 39,
-            "distance": 444.5779210130007
+            "distance": 445.6197028305708
           },
           {
             "frame_range": [
@@ -3810,7 +3809,7 @@
               40
             ],
             "end_frame": 40,
-            "distance": 442.93598477937775
+            "distance": 443.8314704992958
           },
           {
             "frame_range": [
@@ -3819,7 +3818,7 @@
               41
             ],
             "end_frame": 41,
-            "distance": 447.44009373561886
+            "distance": 448.14116891098774
           },
           {
             "frame_range": [
@@ -3828,7 +3827,7 @@
               44
             ],
             "end_frame": 44,
-            "distance": 442.65548325161075
+            "distance": 441.21020094359153
           }
         ],
         "event_counts": {

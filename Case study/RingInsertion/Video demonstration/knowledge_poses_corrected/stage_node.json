@@ -127,7 +127,7 @@
     "        - Frames 1->2->3: approx 143.2px",
     "        - Frames 2->3->4: approx 143.7px",
     "\n[obj_1]",
-    "  Pose change: object mainly rotated (X-axis (roll) +75.21°, Y-axis (pitch) -76.33°, Z-axis (yaw) +81.83°)",
+    "  Pose change: object mainly rotated (X-axis (roll) -104.79°, Y-axis (pitch) -76.33°, Z-axis (yaw) +81.83°)",
     "  Motion type: rotation-dominant",
     "  Local-frame translation: Translated 0.3280m (+X 0.2068m, +Y 0.2033m, +Z 0.1532m)",
     "  Moving periods: 1",
@@ -135,12 +135,13 @@
     "  Static periods: 2",
     "    - Frames 0 to 10",
     "    - Frames 32 to 45",
-    "  Rotation periods: 5",
+    "  Rotation periods: 6",
     "    - Frames 1 to 2",
-    "    - Frames 13 to 14",
-    "    - Frames 17 to 19",
-    "    - Frames 26 to 28",
-    "    - Frames 44 to 45",
+    "    - Frames 11 to 14",
+    "    - Frames 16 to 23",
+    "    - Frames 25 to 28",
+    "    - Frames 30 to 31",
+    "    - Frames 33 to 35",
     "\n[obj_2]",
     "  Pose change: object translated and rotated simultaneously (X-axis (roll) +2.79°, Y-axis (pitch) -1.09°, Z-axis (yaw) -1.50°)",
     "  Motion type: translation-and-rotation",
@@ -214,11 +215,11 @@
       },
       "relative_orientation": {
         "euler_xyz_deg": [
-          72.53374030608401,
+          -107.46625787268316,
           -63.44727023345644,
           -68.134825273029
         ],
-        "description": "X-axis (roll) +72.53°, Y-axis (pitch) -63.45°, Z-axis (yaw) -68.13°"
+        "description": "X-axis (roll) -107.47°, Y-axis (pitch) -63.45°, Z-axis (yaw) -68.13°"
       },
       "frame_count": 46,
       "initial_frame": 0,
@@ -228,18 +229,18 @@
   "object_motion_analysis": {},
   "thresholds_used": {
     "translation_threshold": 0.007485531270503998,
-    "rotation_threshold": 27.60239460955648,
+    "rotation_threshold": 14.621523169538523,
     "velocity_threshold": 0.03038981035351753,
     "relative_position_threshold": 0.05064968392252922,
     "contact_tolerance": 0.006120420673185862,
     "distance_contact_threshold": 0.07531554965048459,
     "describe_trans_threshold": 0.001104816421866417,
-    "describe_rot_threshold": 4.077711622835225,
+    "describe_rot_threshold": 2.5171193145324042,
     "static_trans_threshold": 0.007485531270503998,
-    "static_rot_threshold": 27.60239460955648,
-    "dominant_rot_threshold": 24.89342687138452,
+    "static_rot_threshold": 14.621523169538523,
+    "dominant_rot_threshold": 22.709217994910716,
     "min_event_length": 2,
-    "axis_static_threshold": 2.0640420672903037,
-    "axis_similarity_threshold": 0.6302849241138352
+    "axis_static_threshold": 1.8993106739739969,
+    "axis_similarity_threshold": 0.5872215765280523
   }
 }
